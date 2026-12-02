@@ -53,7 +53,9 @@ Refer to [Find your API token](https://todoist.com/help/articles/find-your-api-t
 Cloud users don't need to provide connection details. Select **Connect my account** to connect through your browser.
 {% endhint %}
 
-If you're [self-hosting](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n) n8n, you'll need a [Todoist](https://todoist.com/) account and:
+If you're [self-hosting](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n) n8n, you can connect without a Todoist app of your own. Select **Automatic (recommended)**, then **Connect my account**, and n8n registers itself with Todoist. The **Automatic (recommended)** option is available from n8n 2.49.0 and n8n 3.2.2. New credentials start on this option. Existing credentials stay on **Custom OAuth2** until you switch them. Refer to [Automatic OAuth client registration](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-credentials/automatic-oauth-client-registration).
+
+To use your own Todoist app instead, select **Custom OAuth2**. You'll need a [Todoist](https://todoist.com/) account and:
 
 - A **Client ID**
 - A **Client Secret**

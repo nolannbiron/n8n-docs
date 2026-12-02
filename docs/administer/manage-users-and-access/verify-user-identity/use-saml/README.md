@@ -12,14 +12,18 @@ layout:
 
 # Security Assertion Markup Language (SAML) <a href="#security-assertion-markup-language-saml" id="security-assertion-markup-language-saml"></a>
 
+This section tells you how to enable SAML SSO (single sign-on) in n8n. It assumes you're familiar with SAML. If you're not, [SAML Explained in Plain English](https://www.onelogin.com/learn/saml) can help you understand how SAML works, and its benefits.
+
 {% hint style="info" %}
 **Feature availability**
 
-* Available on Business and Enterprise plans.
-* You need to be an instance owner or admin to enable and configure SAML.
-{% endhint %}
+SAML is available on:
 
-This section tells you how to enable SAML SSO (single sign-on) in n8n. It assumes you're familiar with SAML. If you're not, [SAML Explained in Plain English](https://www.onelogin.com/learn/saml) can help you understand how SAML works, and its benefits.
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+You need to be an instance owner or admin to enable and configure SAML.
+{% endhint %}
 
 ## In this section
 
@@ -35,4 +39,5 @@ This section tells you how to enable SAML SSO (single sign-on) in n8n. It assume
 * [Require two-factor auth](../require-two-factor-auth.md)
 * [Connect LDAP](../connect-ldap.md)
 * [Use OIDC](../use-oidc/README.md)
+* [Provision users with SCIM](../provision-users-with-scim.md)
 

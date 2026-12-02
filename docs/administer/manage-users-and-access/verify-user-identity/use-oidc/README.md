@@ -12,15 +12,18 @@ layout:
 
 # OpenID Connect (OIDC) <a href="#openid-connect-oidc" id="openid-connect-oidc"></a>
 
+This section covers how to enable and manage OpenID Connect (OIDC) for single sign-on (SSO). You can learn more about how OIDC works by visiting [what is OpenID Connect](https://openid.net/developers/how-connect-works/) by the OpenID Foundation.
+
 {% hint style="info" %}
 **Feature availability**
 
-* Available on Enterprise plans.
-* You need to be an instance owner or admin to enable and configure OIDC.
+OIDC is available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+You need to be an instance owner or admin to enable and configure OIDC.
 {% endhint %}
-
-
-This section covers how to enable and manage OpenID Connect (OIDC) for single sign-on (SSO). You can learn more about how OIDC works by visiting [what is OpenID Connect](https://openid.net/developers/how-connect-works/) by the OpenID Foundation.
 
 ## In this section
 
@@ -33,4 +36,5 @@ This section covers how to enable and manage OpenID Connect (OIDC) for single si
 * [Require two-factor auth](../require-two-factor-auth.md)
 * [Connect LDAP](../connect-ldap.md)
 * [Use SAML](../use-saml/README.md)
+* [Provision users with SCIM](../provision-users-with-scim.md)
 

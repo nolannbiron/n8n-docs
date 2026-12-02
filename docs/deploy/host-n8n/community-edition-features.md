@@ -28,20 +28,18 @@ layout:
     visible: true
   actions:
     visible: true
-  anchors:
-    visible: true
 tags:
   - Community edition
   - Enterprise edition
 ---
 
-# Compare editions
+# Compare plans and editions
 
 Every self-hosted installation runs on the same underlying product. You can stick with the free Community edition indefinitely, register for free to unlock extra features, or subscribe to a paid plan for a license key that unlocks that plan's features.
 
-* **Community edition**: the free edition. This is what n8n runs without a license key.
-* **Registered Community edition**: the free Community edition with extra features unlocked by registering your email. Still free.
-* **Business** and **Enterprise** plans: paid plans. Subscribing gives you a license key that unlocks the features for that plan.
+- **Community edition**: the free edition. This is what n8n runs without a license key.
+- **Registered Community edition**: the free Community edition with extra features unlocked by registering your email. Still free.
+- **Business** and **Enterprise** plans: paid plans. Subscribing gives you a license key that unlocks the features for that plan.
 
 {% hint style="info" %}
 **Plan, edition, or license?**
@@ -67,8 +65,8 @@ The Community edition includes almost the complete feature set of n8n. It doesn'
 * [External storage for binary data](configure-n8n/scaling/use-external-storage.md)
 * [Log streaming](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/observe-and-log/stream-logs-to-external-systems) ([Logging](keep-n8n-running/set-up-logging.md) _is_ included)
 * [Multi-main mode](configure-n8n/scaling/enable-queue-mode.md#multi-main-setup) ([Queue mode](configure-n8n/scaling/enable-queue-mode.md) _is_ included)
-* [Projects](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/set-permissions-and-roles-rbac/organize-work-in-projects)
-* SSO ([SAML](configure-n8n/security/configure-sso.md), [LDAP](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/verify-user-identity/connect-ldap))
+* [Team projects](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/organize-work-in-projects)
+* SSO ([SAML](configure-n8n/security/configure-sso.md), [OIDC](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/verify-user-identity/use-oidc), [LDAP](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/verify-user-identity/connect-ldap))
 * Sharing ([workflows](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/manage-workflows/share-with-others), [credentials](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-credentials/share-credentials-securely)) (Only the instance owner and the user who creates them can access workflows and credentials)
 * [Version control using Git](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/use-source-control-and-environments)
 
@@ -86,7 +84,7 @@ To register a new Community edition instance, select the option during your init
 
 To register an existing Community edition instance:
 
-1. Select the **three dots icon** <img src="../.gitbook/assets/three-dots-horizontal.png" alt="three dots icon" data-size="line"> in the lower-left corner.
+1. Select the **three dots icon** <img src="../.gitbook/assets/three-dots-horizontal (1).png" alt="three dots icon" data-size="line"> in the lower-left corner.
 2. Select **Settings** and then **Plan & usage**.
 3. Select **Unlock** to enter your email and then select **Send me a free license key**.
 4. Check your email for the account you entered.
@@ -101,18 +99,18 @@ When you subscribe to a paid plan, you get a license key that unlocks the featur
 
 ## Which plan or edition is right for you <a href="#which-edition-is-right-for-you" id="which-edition-is-right-for-you"></a>
 
-* Use the **Community edition** to self-host n8n for free with almost the complete feature set.
-* **Register** your Community edition (free) to also get folders, debug in editor, and custom execution data.
-* Subscribe to a **Business** or **Enterprise** plan when you need paid features like SSO, environments, projects, or external secrets. If you'd rather not manage infrastructure at all, consider [n8n Cloud](../use-n8n-cloud/start-your-free-trial.md) instead.
+- Use the **Community edition** to self-host n8n for free with almost the complete feature set.
+- **Register** your Community edition (free) to also get folders, debug in editor, and custom execution data.
+- Subscribe to a **Business** or **Enterprise** plan when you need paid features like SSO, environments, projects, or external secrets. If you'd rather not manage infrastructure at all, consider [n8n Cloud](../use-n8n-cloud/start-your-free-trial.md) instead.
+
+[^1]: Data pinning allows you to temporarily freeze the output data of a node during workflow development. This allows you to develop workflows with predictable data without making repeated requests to external services. Production workflows ignore pinned data and request new data on each execution.
 
 ## Related resources
 
 * [Host n8n](./)
-* [Install options](install-options/)
-* [Configure n8n](configure-n8n/)
-* [Keep n8n running](keep-n8n-running/)
-* [Understand the architecture](understand-the-architecture/)
-* [Deploy as an OEM integration](deploy-as-an-oem-integration/)
+* [Install options](install-options/README.md)
+* [Configure n8n](configure-n8n/README.md)
+* [Keep n8n running](keep-n8n-running/README.md)
+* [Understand the architecture](understand-the-architecture/README.md)
+* [Deploy as an OEM integration](deploy-as-an-oem-integration/README.md)
 * [Deploy with the AI starter kit](deploy-with-the-ai-starter-kit.md)
-
-[^1]: Data pinning allows you to temporarily freeze the output data of a node during workflow development. This allows you to develop workflows with predictable data without making repeated requests to external services. Production workflows ignore pinned data and request new data on each execution.

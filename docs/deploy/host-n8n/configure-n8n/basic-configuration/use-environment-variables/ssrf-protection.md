@@ -1,6 +1,9 @@
 ---
 title: SSRF protection environment variables
+description: Configure SSRF protection for your self-hosted n8n instance.
 contentType: reference
+tags:
+  - environment variables
 hide:
   - toc
   - tags
@@ -10,37 +13,17 @@ originalUrl: >-
   https://docs.n8n.io/hosting/configuration/environment-variables/ssrf-protection
 url: >-
   https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/ssrf-protection
-description: Configure SSRF protection for your self-hosted n8n instance.
 layout:
-  width: default
-  title:
-    visible: true
   description:
     visible: false
-  tableOfContents:
-    visible: true
-  outline:
-    visible: true
-  pagination:
-    visible: true
-  metadata:
-    visible: true
-  tags:
-    visible: true
-  actions:
-    visible: true
-  anchors:
-    visible: true
-tags:
-  - environment variables
 ---
 
-# SSRF protection
+# SSRF protection environment variables <a href="#ssrf-protection-environment-variables" id="ssrf-protection-environment-variables"></a>
 
 {% hint style="info" %}
 **File-based configuration**
 
-You can add `_FILE` to individual variables to provide their configuration in a separate file. Refer to [Keeping sensitive data in separate files](../#keeping-sensitive-data-in-separate-files) for more details.
+You can add `_FILE` to individual variables to provide their configuration in a separate file. Refer to [Keeping sensitive data in separate files](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/basic-configuration#keeping-sensitive-data-in-separate-files) for more details.
 {% endhint %}
 
 Server-Side Request Forgery (SSRF) is an attack that tricks a server into making HTTP requests to addresses an attacker chooses, such as internal-only targets like `localhost`, private network ranges, or a cloud provider's metadata endpoint (`169.254.169.254`). Because workflows can build request URLs from user-controlled input, n8n can guard outbound requests whose destination comes from that input.
@@ -49,14 +32,14 @@ SSRF protection is off by default. This page lists the variables that turn it on
 
 ## What protection covers
 
-| Variable                      | Type    | Default   | Description                                                                                                                                                                                                                      |
-| ----------------------------- | ------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N8N_SSRF_PROTECTION_ENABLED` | Boolean | `false`   | Turns on SSRF protection for requests to user-controllable targets.                                                                                                                                                              |
-| `N8N_SSRF_BLOCKED_IP_RANGES`  | String  | `default` | Comma-separated CIDR ranges to block. The keyword `default` (case-insensitive) expands to n8n's built-in set. Append your own ranges: `default,100.64.0.0/10`.                                                                   |
-| `N8N_SSRF_ALLOWED_IP_RANGES`  | String  | `-`       | Comma-separated CIDR ranges to allow. Takes precedence over the block list, so use it to reach a known internal host.                                                                                                            |
-| `N8N_SSRF_ALLOWED_HOSTNAMES`  | String  | `-`       | Comma-separated hostnames to allow. Supports a leading `*.` wildcard: `*.internal.example.com` matches any subdomain, including nested ones, but not the bare domain. Matching is case-insensitive.                              |
-| `N8N_SSRF_BLOCKED_HOSTNAMES`  | String  | `-`       | Comma-separated hostnames to deny by name, checked before DNS resolution. Uses the same leading `*.` wildcard and case-insensitive matching as `N8N_SSRF_ALLOWED_HOSTNAMES`. An allowed hostname always overrides a blocked one. |
-| `N8N_SSRF_DNS_CACHE_MAX_SIZE` | Number  | `1048576` | Maximum size of the internal DNS-resolution cache, in bytes (1 MB by default). n8n evicts the least recently used entries when the cache is full.                                                                                |
+| Variable | Type | Default | Description |
+| :------- | :--- | :------ | :---------- |
+| `N8N_SSRF_PROTECTION_ENABLED` | Boolean | `false` | Turns on SSRF protection for requests to user-controllable targets. |
+| `N8N_SSRF_BLOCKED_IP_RANGES` | String | `default` | Comma-separated CIDR ranges to block. The keyword `default` (case-insensitive) expands to n8n's built-in set. Append your own ranges: `default,192.88.99.0/24`. |
+| `N8N_SSRF_ALLOWED_IP_RANGES` | String | `-` | Comma-separated CIDR ranges to allow. Takes precedence over the block list, so use it to reach a known internal host. |
+| `N8N_SSRF_ALLOWED_HOSTNAMES` | String | `-` | Comma-separated hostnames to allow. Supports a leading `*.` wildcard: `*.internal.example.com` matches any subdomain, including nested ones, but not the bare domain. Matching is case-insensitive. |
+| `N8N_SSRF_BLOCKED_HOSTNAMES` | String | `-` | Comma-separated hostnames to deny by name, checked before DNS resolution. Uses the same leading `*.` wildcard and case-insensitive matching as `N8N_SSRF_ALLOWED_HOSTNAMES`. An allowed hostname always overrides a blocked one. |
+| `N8N_SSRF_DNS_CACHE_MAX_SIZE` | Number | `1048576` | Maximum size of the internal DNS-resolution cache, in bytes (1 MB by default). n8n evicts the least recently used entries when the cache is full. |
 
 n8n logs a warning and skips any invalid CIDR range you set in `N8N_SSRF_BLOCKED_IP_RANGES` or `N8N_SSRF_ALLOWED_IP_RANGES`, so a typo won't stop the instance from starting.
 
@@ -64,11 +47,13 @@ n8n logs a warning and skips any invalid CIDR range you set in `N8N_SSRF_BLOCKED
 
 When `N8N_SSRF_BLOCKED_IP_RANGES` includes `default`, n8n blocks these ranges:
 
-* Private networks ([RFC 1918](https://datatracker.ietf.org/doc/html/rfc1918)): `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`
-* Loopback: `127.0.0.0/8`, `::1/128`
-* Link-local, including cloud metadata: `169.254.0.0/16`, `fe80::/10`
-* IPv6 unique-local: `fc00::/7`, `fd00::/8`
-* Reserved or special-purpose: `0.0.0.0/8`, `192.0.0.0/24`, `192.0.2.0/24`, `198.18.0.0/15`, `198.51.100.0/24`, `203.0.113.0/24`
+- Private networks ([RFC 1918](https://datatracker.ietf.org/doc/html/rfc1918)): `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`
+- Loopback: `127.0.0.0/8`, `::1/128`
+- Link-local, including cloud metadata: `169.254.0.0/16`, `fe80::/10`
+- IPv6 unique-local: `fc00::/7`, `fd00::/8`
+- Shared address space ([RFC 6598](https://datatracker.ietf.org/doc/html/rfc6598)): `100.64.0.0/10`
+- IPv6 transition (6to4 and NAT64) and the unspecified address: `2002::/16`, `64:ff9b::/96`, `::/128`
+- Reserved or special-purpose: `0.0.0.0/8`, `192.0.0.0/24`, `192.0.2.0/24`, `198.18.0.0/15`, `198.51.100.0/24`, `203.0.113.0/24`
 
 ## How n8n evaluates a request
 
@@ -100,7 +85,7 @@ N8N_SSRF_ALLOWED_HOSTNAMES=*.svc.cluster.local
 Tighten beyond the defaults. Add ranges specific to your environment:
 
 ```bash
-N8N_SSRF_BLOCKED_IP_RANGES=default,100.64.0.0/10
+N8N_SSRF_BLOCKED_IP_RANGES=default,192.88.99.0/24
 ```
 
 Deny a hostname by name. Block a host and all its subdomains, regardless of the IP it resolves to:

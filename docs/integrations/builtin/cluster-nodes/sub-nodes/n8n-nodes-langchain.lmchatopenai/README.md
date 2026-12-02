@@ -32,8 +32,6 @@ layout:
     visible: true
   actions:
     visible: true
-  anchors:
-    visible: true
 ---
 
 # OpenAI Chat Model
@@ -74,7 +72,7 @@ n8n dynamically loads models from OpenAI, and you'll only see the models availab
 
 OpenAI provides two endpoints for generating output from a model:
 
-* **Chat Completions**: The Chat Completions API endpoint generates a model response from a list of messages that comprise a conversation. The API requires the user to handle conversation state manually, for example by adding a [Simple Memory](../n8n-nodes-langchain.memorybufferwindow/) subnode. For new projects, OpenAI recommends to use the Responses API.
+* **Chat Completions**: The Chat Completions API endpoint generates a model response from a list of messages that comprise a conversation. The API requires the user to handle conversation state manually, for example by adding a [Simple Memory](../n8n-nodes-langchain.memorybufferwindow/README.md) subnode. For new projects, OpenAI recommends to use the Responses API.
 * **Responses**: The Responses API is an agentic loop, allowing the model to call multiple built-in tools within the span of one API request. It also supports persistent conversations by passing a `conversation_id`.
 
 Toggle to **Use Responses API** if you want the model to generate output using the Responses API. Otherwise, the OpenAI Chat Model node will default to using the Chat Completions API.
@@ -172,6 +170,8 @@ Configure the prompt filled with a unique ID, its version, and substitutable var
 Refer to [LangChain's OpenAI documentation](https://docs.langchain.com/oss/javascript/integrations/chat/openai) for more information about the service.
 
 Refer to [OpenAI documentation](https://platform.openai.com/docs/api-reference/responses/create) for more information about the parameters.
+
+To reach an OpenAI-compatible gateway or proxy rather than OpenAI itself, use the [Custom Endpoint Chat Model](../n8n-nodes-langchain.lmchatcustomendpoint.md) node, which supports login methods this node can't send.
 
 View n8n's [Advanced AI](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/integrate-ai) documentation.
 

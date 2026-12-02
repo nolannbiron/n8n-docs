@@ -14,11 +14,17 @@ layout:
 
 # Set up OIDC <a href="#set-up-oidc" id="set-up-oidc"></a>
 
+Set up OpenID Connect (OIDC) single sign-on (SSO) in n8n with your identity provider.
+
 {% hint style="info" %}
 **Feature availability**
 
-* Available on Enterprise plans.
-* You need to be an instance owner or admin to enable and configure OIDC.
+OIDC is available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+You need to be an instance owner or admin to enable and configure OIDC.
 {% endhint %}
 
 {% hint style="info" %}

@@ -29,8 +29,6 @@ layout:
     visible: true
   actions:
     visible: true
-  anchors:
-    visible: true
 ---
 
 # OpenAI credentials
@@ -41,10 +39,12 @@ On n8n Cloud, you can skip setting up OpenAI credentials by selecting **Use Gate
 
 You can use these credentials to authenticate the following nodes:
 
-* [OpenAI](../app-nodes/n8n-nodes-langchain.openai/)
-* [Chat OpenAI](../cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatopenai/)
+* [OpenAI](../app-nodes/n8n-nodes-langchain.openai/README.md)
+* [Chat OpenAI](../cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatopenai/README.md)
 * [Embeddings OpenAI](../cluster-nodes/sub-nodes/n8n-nodes-langchain.embeddingsopenai.md)
-* [LM OpenAI](../cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatopenai/)
+* [LM OpenAI](../cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatopenai/README.md)
+* [Custom Model Endpoint](../app-nodes/n8n-nodes-langchain.custommodelendpoint.md)
+* [Custom Endpoint Chat Model](../cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatcustomendpoint.md)
 
 ## Prerequisites <a href="#prerequisites" id="prerequisites"></a>
 
