@@ -1,0 +1,40 @@
+name: Sync from n8n-io/n8n-docs
+
+on:
+    schedule:
+        - cron: '17 */6 * * *'
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency: poc-sync
+
+jobs:
+    sync:
+        runs-on: ubuntu-latest
+        env:
+            PATTERN: 'include "https://app\.gitbook\.com/s/GixZ|app\.gitbook\.com/s/(CxSeOtVxqqhfxMSac0AV|rPN1zU5jaYNvwH7RzxqA|jm0ZYRpZIPWge2ZSiDYO|BKcbOzIWja8NfqKDcqHc|r7wKI4I1BgdBCuq5Cvcx|hhM8Cox90Piiv0u0EgHM|wMJrGrimpx3PxCJpUswm|6OmLnmci5kZDzdkzKREn|ukPPOMQ6NId4gpAIkPXa|WcrJOYW6B9JlV5aiivMA)'
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+            - name: Merge upstream and apply the PoC transforms
+              run: |
+                  git config user.name 'github-actions[bot]'
+                  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+                  git remote add upstream https://github.com/n8n-io/n8n-docs.git
+                  git fetch --quiet upstream main
+                  git merge --no-commit --no-ff -X theirs upstream/main || true
+                  # -X theirs leaves modify/delete conflicts: take upstream's side.
+                  git diff --name-only --diff-filter=U | while read -r f; do
+                      if git cat-file -e "upstream/main:$f" 2>/dev/null; then git checkout --theirs -- "$f" && git add -- "$f"; else git rm -q -- "$f"; fi
+                  done
+                  # Keep the fork's own .github, so upstream's workflows never run here.
+                  git restore --source=HEAD --staged --worktree -- .github
+                  if git rev-parse -q --verify MERGE_HEAD > /dev/null; then git commit -q -m "Merge n8n-io/n8n-docs main"; fi
+                  paths=$(git grep -lE "$PATTERN" -- 'docs/*.md' ':!docs/reusable-content/**' || true)
+                  if [ -n "$paths" ]; then node .github/poc-sync/fork-transforms.mjs . . $paths; fi
+                  git add -A docs
+                  git diff --cached --quiet || git commit -q -m "Apply PoC transforms"
+                  git push origin HEAD:main
