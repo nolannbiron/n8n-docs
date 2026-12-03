@@ -61,7 +61,7 @@ To restrict a type, find it on the **Nodes** or **Credential types** tab and set
 
 Usage counts load once per tab visit. If you've had the tab open for a while, reload the page to see current numbers.
 
-Learn more in the [Node and credential policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability).
+Learn more in the [Node and credential policies documentation](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/control-node-availability).
 
 {% hint style="info" %}
 **Preview status**
@@ -110,7 +110,7 @@ On the source instance, open a team project, select the workflows to promote, an
 
 To get started, go to **Settings** > **Environments** on the source instance and add a promote environment pointing to a Git repository and branch. On the target, add an apply environment pointing to the same repository and branch. Generic Git works with any host over SSH or HTTPS, and GitLab adds a merge request flow you review inside n8n. Only instance owners and instance admins can set up environments, promote, apply, and review. Instances on Environments (Classic) can upgrade from **Settings** > **Environments (Classic)** and switch back while Environments is in Preview.
 
-Learn more in the [Environments documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments).
+Learn more in the [Environments documentation](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/environments).
 
 {% hint style="warning" %}
 **Preview feature**

@@ -38,7 +38,7 @@ This node can be used to enhance the capabilities of an AI agent. When used in t
 
 The **Postgres** node supports PostgreSQL major versions from 15 to 19 (as of December 2026).
 
-This range covers the PostgreSQL servers the node connects to. For the database n8n itself uses, refer to [Supported PostgreSQL versions for the n8n database](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/choose-n8ns-database#supported-postgresql-versions). If the node connects to the same server n8n uses for its own database, run a version that's in both ranges.
+This range covers the PostgreSQL servers the node connects to. For the database n8n itself uses, refer to [Supported PostgreSQL versions for the n8n database](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/choose-n8ns-database#supported-postgresql-versions). If the node connects to the same server n8n uses for its own database, run a version that's in both ranges.
 
 When the PostgreSQL project ends support for a major version, n8n drops that version from the range. The [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) lists the end-of-life date for each major version. A new PostgreSQL major version is in the range once this page lists it.
 
