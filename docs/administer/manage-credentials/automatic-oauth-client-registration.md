@@ -30,7 +30,7 @@ On self-hosted instances, CIMD is off by default.
 
 | Credential | Setting | Default |
 | :--------- | :------ | :------ |
-| [MCP credentials](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/mcp), used by the **MCP Client** node and the **MCP Client Tool** node | The **Register Client Automatically** toggle | On |
+| [MCP credentials](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/credentials/mcp), used by the **MCP Client** node and the **MCP Client Tool** node | The **Register Client Automatically** toggle | On |
 | MCP registry servers that use MCP OAuth2 | None. n8n always registers the client. Some registry servers have their own credential instead, so check the server's page. | On |
 | App credentials that n8n has tested with automatic registration. Each app's credential page says if it supports it. | The **Automatic (recommended)** option, next to **Custom OAuth2** | **Automatic (recommended)** for new credentials. Existing credentials stay on **Custom OAuth2**. |
 
@@ -51,7 +51,7 @@ n8n uses CIMD when all these conditions are true:
 - CIMD is on for the instance. Refer to [Turn on CIMD on a self-hosted instance](#turn-on-cimd-on-a-self-hosted-instance).
 - The document URL is an HTTPS URL with a path.
 - The OAuth2 server supports CIMD, PKCE with the `S256` method, and public clients.
-- The credential doesn't use [JWE token decryption](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/decrypt-oauth-20-tokens-with-jwe).
+- The credential doesn't use [JWE token decryption](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/security/decrypt-oauth-20-tokens-with-jwe).
 
 Otherwise n8n uses DCR, and shows an error if the server doesn't support DCR either. A server that supports only CIMD works only when CIMD is on.
 
@@ -68,7 +68,7 @@ Keep CIMD off if n8n runs on your computer, on an intranet, or behind a proxy th
 To turn on CIMD:
 
 1. Set `N8N_EDITOR_BASE_URL` to your instance's public HTTPS URL. n8n builds the document URL and the OAuth callback URL from it. If you don't set it, n8n uses the webhook URL.
-2. Set `N8N_OAUTH_CIMD_ENABLED` to `true`. Refer to [Credentials environment variables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/credentials).
+2. Set `N8N_OAUTH_CIMD_ENABLED` to `true`. Refer to [Credentials environment variables](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/basic-configuration/use-environment-variables/credentials).
 3. Restart n8n.
 4. Check that the document loads from outside your network:
 
@@ -177,5 +177,5 @@ An error about an invalid or mismatched redirect URI means the OAuth2 server rej
 * [End-user credentials](end-user-credentials.md)
 * [Credential overwrites](credential-overwrites.md)
 * [Use external secret stores](use-external-secret-stores.md)
-* [MCP credentials](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/mcp)
-* [Credentials environment variables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/credentials)
+* [MCP credentials](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/credentials/mcp)
+* [Credentials environment variables](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/basic-configuration/use-environment-variables/credentials)

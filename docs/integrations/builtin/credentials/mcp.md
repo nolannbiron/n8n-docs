@@ -26,7 +26,7 @@ You need an MCP server that supports OAuth2 authentication.
 
 This credential extends n8n's generic [OAuth2 API credential](./httprequest.md#using-oauth2), with two additional fields for MCP's authorization flow:
 
-* **Register Client Automatically**: Turned on by default. n8n identifies itself to the MCP server, so you don't create an app or enter a **Client ID** and **Client Secret**. It uses a Client ID Metadata Document (CIMD) when both the server and your instance support it, and Dynamic Client Registration (DCR, [RFC 7591](https://www.rfc-editor.org/rfc/rfc7591)) otherwise. [Automatic OAuth client registration](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/automatic-oauth-client-registration) explains how n8n picks the method and how to turn on CIMD on a self-hosted instance.
+* **Register Client Automatically**: Turned on by default. n8n identifies itself to the MCP server, so you don't create an app or enter a **Client ID** and **Client Secret**. It uses a Client ID Metadata Document (CIMD) when both the server and your instance support it, and Dynamic Client Registration (DCR, [RFC 7591](https://www.rfc-editor.org/rfc/rfc7591)) otherwise. [Automatic OAuth client registration](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-credentials/automatic-oauth-client-registration) explains how n8n picks the method and how to turn on CIMD on a self-hosted instance.
 
     From n8n 2.47.0 and n8n 3.1.0, the toggle is **Register Client Automatically** and self-hosted instances can use CIMD. On earlier versions, the toggle is **Use Dynamic Client Registration**. n8n Cloud and earlier versions always use DCR.
 
@@ -38,5 +38,5 @@ This credential extends n8n's generic [OAuth2 API credential](./httprequest.md#u
 
 If you see errors related to a mismatched or invalid redirect URI during the OAuth2 flow, double-check that your MCP server's Dynamic Client Registration endpoint is configured to accept n8n's OAuth Redirect URL exactly as shown in the credential.
 
-If the MCP server shows an error on its own page after you turn on CIMD, the server probably can't download n8n's client metadata document. For this and other errors, refer to [Troubleshoot automatic registration](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/automatic-oauth-client-registration#troubleshoot-automatic-registration).
+If the MCP server shows an error on its own page after you turn on CIMD, the server probably can't download n8n's client metadata document. For this and other errors, refer to [Troubleshoot automatic registration](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-credentials/automatic-oauth-client-registration#troubleshoot-automatic-registration).
 {% endhint %}

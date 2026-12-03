@@ -15,7 +15,7 @@ Look up the attributes on each span that n8n exports, and how to read the span o
 {% hint style="info" %}
 **Preview status**
 
-OpenTelemetry tracing is in Preview and may change in future releases. Avoid relying on it in production workflows. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+OpenTelemetry tracing is in Preview and may change in future releases. Avoid relying on it in production workflows. Refer to [Understand feature availability](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
 ## Resource attributes

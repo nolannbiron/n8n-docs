@@ -51,7 +51,7 @@ Environments are in Preview and may change in future releases. Try them on test 
 Promote and apply don't copy data table rows, so add data on the instance itself. You can:
 
 - Add and edit rows in the data table UI.
-- Write rows from a published workflow with the [**Data table node**](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.datatable), when the workflow runs from its trigger.
+- Write rows from a published workflow with the [**Data table node**](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/core-nodes/n8n-nodes-base.datatable), when the workflow runs from its trigger.
 - Use the public API.
 
 You can't create a data table or change its columns in the UI. A promote only includes data tables that a promoted workflow or agent references by ID. Create or change the table on the source instance, promote a workflow that uses it, then apply it on the protected instance. Removing columns or changing column types needs confirmation on Apply.

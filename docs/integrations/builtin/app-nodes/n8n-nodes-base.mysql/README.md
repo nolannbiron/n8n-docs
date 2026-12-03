@@ -83,7 +83,7 @@ Enter these parameters:
 
 - **Credential to connect with**: Create or select an existing [MySQL credential](../../credentials/mysql.md).
 - **Operation**: Select **Execute SQL**.
-- **Query**: The SQL query to run. You can use n8n [expressions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/work-with-data/expressions-versus-data-nodes), and tokens like `$1`, `$2`, and `$3` with [query parameters](#use-query-parameters).
+- **Query**: The SQL query to run. You can use n8n [expressions](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/work-with-data/expressions-versus-data-nodes), and tokens like `$1`, `$2`, and `$3` with [query parameters](#use-query-parameters).
 
 #### Execute SQL options <a href="#execute-sql-options" id="execute-sql-options"></a>
 
@@ -220,7 +220,7 @@ On earlier n8n releases, **Select** has no **Start After** parameter and no offs
 
 - **Connection Timeout**: The number of seconds to wait when connecting to the database. Default is 30. Until you add this option, the node uses the credential's **Connect Timeout**. See [How long the node waits to connect](#how-long-the-node-waits-to-connect).
 - **Connections Limit**: The maximum number of connections to the database. Default is 10.
-- **Output Columns**: Choose which columns to return. Select from the list, which starts with `*` for every column, or specify IDs using an [expression](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/work-with-data/expressions-versus-data-nodes). The node returns every column until you add this option. If you add the option and select no column, the node sends an incomplete query and MySQL reports a syntax error.
+- **Output Columns**: Choose which columns to return. Select from the list, which starts with `*` for every column, or specify IDs using an [expression](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/work-with-data/expressions-versus-data-nodes). The node returns every column until you add this option. If you add the option and select no column, the node sends an incomplete query and MySQL reports a syntax error.
 - **Output Decimals as Numbers**: Whether to output `DECIMAL` columns as numbers instead of strings. Default is off. Refer to [Decimal numbers returned as strings](common-issues.md#decimal-numbers-returned-as-strings).
 - **Output Large-Format Numbers As**: How to return `BIGINT` values. The node behaves as **Numbers** until you add this option. `DECIMAL` columns have their own option, **Output Decimals as Numbers**, and this option doesn't change them.
     - **Text**: Returns every `BIGINT` as a string. n8n selects this choice when you add the option.

@@ -31,16 +31,16 @@ This checklist applies to self-hosted n8n. It doesn't apply to n8n Cloud, where 
 - [ ] You back up the encryption key in a different location from the instance. If you lose it, n8n can't decrypt your stored credentials.
 - [ ] You don't change `N8N_ENCRYPTION_KEY` on an existing database. Changing it stops n8n from starting.
 - [ ] Data encryption key rotation is on, with a rotation schedule. Refer to [Encryption key rotation](rotate-encryption-keys.md).
-- [ ] **(Enterprise)** An external secrets store holds production credentials. Refer to [External secrets](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/use-external-secret-stores).
+- [ ] **(Enterprise)** An external secrets store holds production credentials. Refer to [External secrets](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-credentials/use-external-secret-stores).
 - [ ] You don't store credentials in workflow parameters, Git-tracked configuration files, or Kubernetes values files.
-- [ ] **(Business, Enterprise)** You share credentials only with the projects that need them. Refer to [Share credentials securely](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/share-credentials-securely).
+- [ ] **(Business, Enterprise)** You share credentials only with the projects that need them. Refer to [Share credentials securely](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-credentials/share-credentials-securely).
 
 ## Authentication and access
 
 - [ ] Users sign in with SAML **(Business, Enterprise)**, OIDC **(Enterprise)**, or LDAP **(Business, Enterprise)**. Refer to [Set up Single Sign-On (SSO)](configure-sso.md).
 - [ ] **(Enterprise)** You require two-factor authentication for all users who sign in with email and password. Refer to [Security settings](manage-security-policies.md).
-- [ ] Users have the least privilege they need, and you don't use the instance owner account for regular work. Refer to [Understand instance roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles).
-- [ ] You remove inactive users. Refer to [Add and remove users](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/manage-users/add-and-remove-users).
+- [ ] Users have the least privilege they need, and you don't use the instance owner account for regular work. Refer to [Understand instance roles](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles).
+- [ ] You remove inactive users. Refer to [Add and remove users](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/manage-users/add-and-remove-users).
 - [ ] The session duration matches your policy. Refer to the `N8N_USER_MANAGEMENT_JWT_DURATION_HOURS` variable in [User management SMTP, and two-factor authentication environment variables](../basic-configuration/use-environment-variables/user-management-and-2fa.md).
 - [ ] The public API is disabled if nobody uses it. Refer to [Disable the public REST API](disable-the-public-api.md).
 
@@ -48,17 +48,17 @@ This checklist applies to self-hosted n8n. It doesn't apply to n8n Cloud, where 
 
 - [ ] You block nodes that run commands or access the host, such as Execute Command, SSH, and Read/Write Files from Disk. If you set `NODES_EXCLUDE`, it replaces the default list, so include the nodes n8n blocks by default. Refer to [Block access to nodes](block-specific-nodes.md).
 - [ ] You harden task runners. Refer to [Hardening task runners](harden-task-runners.md).
-- [ ] Webhooks that accept external input require authentication. Refer to [Webhook](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.webhook#supported-authentication-methods).
+- [ ] Webhooks that accept external input require authentication. Refer to [Webhook](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/core-nodes/n8n-nodes-base.webhook#supported-authentication-methods).
 
 ## Governance and operations
 
-- [ ] **(Enterprise)** Log streaming sends events to your logging or SIEM tool. Refer to [Log streaming](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/observe-and-log/stream-logs-to-external-systems).
+- [ ] **(Enterprise)** Log streaming sends events to your logging or SIEM tool. Refer to [Log streaming](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/observe-and-log/stream-logs-to-external-systems).
 - [ ] Execution data retention matches your compliance policy. Refer to [Execution data](../scaling/manage-execution-data.md).
 - [ ] **(Enterprise)** You redact sensitive execution data where needed. Refer to [Redact execution data](redact-execution-data.md).
 - [ ] You turn off telemetry, version notifications, and templates if your policy requires it. Refer to [Control telemetry](control-telemetry.md) and the `N8N_TEMPLATES_ENABLED` variable in [Deployment environment variables](../basic-configuration/use-environment-variables/deployment.md).
 - [ ] You've run a security audit and reviewed the findings. Refer to [Security audit](run-security-audits.md).
 - [ ] You run separate development and production instances.
-- [ ] **(Enterprise)** You promote changes between instances with Environments, and you protect production from edits in the UI. Refer to [Plan your environments](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments/plan-your-environments) and [Protect a production instance](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/environments/protect-a-production-instance), which is in Preview.
+- [ ] **(Enterprise)** You promote changes between instances with Environments, and you protect production from edits in the UI. Refer to [Plan your environments](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/environments/plan-your-environments) and [Protect a production instance](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/environments/protect-a-production-instance), which is in Preview.
 - [ ] Backup and update procedures are in place. Refer to [Back up and restore](../../keep-n8n-running/backup-and-restore.md) and [Update self-hosted n8n](../../keep-n8n-running/update-n8n.md).
 
 ## Related resources

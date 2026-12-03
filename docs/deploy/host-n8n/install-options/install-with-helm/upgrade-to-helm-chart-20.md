@@ -23,7 +23,7 @@ Chart 2.0 brings n8n 3.0 to Kubernetes, and makes n8n safer to run and simpler t
 
 The main changes are:
 
-* **n8n 3.0:** the chart installs n8n 3.0 by default. See [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes) for what changes in n8n itself.
+* **n8n 3.0:** the chart installs n8n 3.0 by default. See [n8n 3.0 breaking changes](https://app.gitbook.com/s/OsW2cybJYwwsKda8DlK8/v30-breaking-changes) for what changes in n8n itself.
 * **Task runners on by default:** worker pods, or the main pod in standalone mode, run a task runner sidecar that executes Code node code away from the n8n process. The sidecar needs a token in your core Secret.
 * **Environment variables as maps:** the `env.shared`, `env.main`, `env.worker`, `env.webhookProcessor`, and `env.taskRunner` maps replace the `extraEnv` lists. Maps merge across values files, so an overlay file only sets the variables it changes.
 * **Strict values checks:** the chart rejects values keys it doesn't know, so a misspelled key stops the installation instead of passing unnoticed. Keys that chart 2.0 retired fail with an error that names the replacement.
@@ -46,7 +46,7 @@ The commands on this page assume a release named `n8n` in the namespace `n8n`, a
 
 ## Prepare your release for n8n 3.0
 
-1. Update n8n to the latest 2.x version, and fix the issues in the migration report. As an instance owner or admin, open it in n8n at **Settings > Migration Report**. Fix the issues marked **Upgrade blocked** and **Executions will fail** first. Newer 2.x versions check more of the changes in n8n 3.0, so update before you read the report. For details, see [n8n 3.0 migration tool](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-migration-tool).
+1. Update n8n to the latest 2.x version, and fix the issues in the migration report. As an instance owner or admin, open it in n8n at **Settings > Migration Report**. Fix the issues marked **Upgrade blocked** and **Executions will fail** first. Newer 2.x versions check more of the changes in n8n 3.0, so update before you read the report. For details, see [n8n 3.0 migration tool](https://app.gitbook.com/s/OsW2cybJYwwsKda8DlK8/v30-migration-tool).
 2. Find your current values file. If you no longer have it, export the values you set:
 
     ```bash
@@ -189,4 +189,4 @@ If you removed `N8N_HOST`, `N8N_PORT`, and `N8N_PROTOCOL` from your core Secret,
 * [Install with Helm](../install-with-helm.md)
 * [Update self-hosted n8n](../../keep-n8n-running/update-n8n.md)
 * [Back up and restore](../../keep-n8n-running/backup-and-restore.md)
-* [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes)
+* [n8n 3.0 breaking changes](https://app.gitbook.com/s/OsW2cybJYwwsKda8DlK8/v30-breaking-changes)

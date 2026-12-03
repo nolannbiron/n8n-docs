@@ -216,7 +216,7 @@ Salesforce invalidates an OAuth2 refresh token that isn't used for 30 days, and 
 
 n8n uses the refresh token only when Salesforce rejects a request with a `401` error. It doesn't refresh the token on a schedule. A request that succeeds uses the access token, not the refresh token, so regular API calls don't reset the 30-day window.
 
-If the refresh token has expired, Salesforce rejects the refresh with an `invalid_grant` error. The node then fails with the error `The credential "<credential-name>" needs to be reconnected.` To fix it, open the credential in n8n and reconnect it. Set up an [error workflow](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/flow-logic/handle-errors-gracefully) so you know as soon as a workflow fails for this reason.
+If the refresh token has expired, Salesforce rejects the refresh with an `invalid_grant` error. The node then fails with the error `The credential "<credential-name>" needs to be reconnected.` To fix it, open the credential in n8n and reconnect it. Set up an [error workflow](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/flow-logic/handle-errors-gracefully) so you know as soon as a workflow fails for this reason.
 
 To avoid this, use [JWT](#using-jwt) for workflows that run unattended or only now and then.
 

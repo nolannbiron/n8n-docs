@@ -16,7 +16,16 @@ layout:
 
 Troubleshooting OIDC SSO helps you find and fix problems when single sign-on (SSO) with OpenID Connect (OIDC) doesn't work in n8n.
 
-{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/3sB2Mxc1yXYEg1FeAYjK/" %}
+{% hint style="info" %}
+**Feature availability**
+
+OIDC is available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+You need to be an instance owner or admin to enable and configure OIDC.
+{% endhint %}
 
 ## Known issues <a href="#known-issues" id="known-issues"></a>
 

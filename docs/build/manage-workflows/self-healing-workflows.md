@@ -35,10 +35,10 @@ Self-healing workflows started rolling out gradually on n8n Cloud from n8n 2.49.
 {% hint style="info" %}
 **Preview status**
 
-Self-healing workflows are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on self-healing for production recovery.
+Self-healing workflows are in [Preview](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on self-healing for production recovery.
 {% endhint %}
 
-Each investigation uses [Assistant credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/assistant-credits) on n8n Cloud, or tokens from your AI provider on self-hosted instances. Usage applies even when the Assistant can't produce a fix.
+Each investigation uses [Assistant credits](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/use-n8n-cloud/assistant-credits) on n8n Cloud, or tokens from your AI provider on self-hosted instances. Usage applies even when the Assistant can't produce a fix.
 
 ## Before you start
 
@@ -46,7 +46,7 @@ Each investigation uses [Assistant credits](https://app.gitbook.com/s/jm0ZYRpZIP
 * In [workflow settings](configure-workflow-settings.md), check that **Save failed production executions** is **Save** or **Default - Save**.
 * For team projects, you need permission to manage project settings. Reviewers need edit access to the workflows they review. Publishing also requires publish permission.
 
-On self-hosted instances, [set up the n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant), then set `N8N_INSTANCE_AI_WORKFLOW_SUGGESTIONS_ENABLED=true` and restart n8n.
+On self-hosted instances, [set up the n8n Assistant](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/set-up-n8n-assistant), then set `N8N_INSTANCE_AI_WORKFLOW_SUGGESTIONS_ENABLED=true` and restart n8n.
 
 On self-hosted instances, `EXECUTIONS_DATA_SAVE_ON_ERROR` defaults to `all`, which saves failed production executions. A workflow's **Save failed production executions** setting can override this default.
 

@@ -16,7 +16,16 @@ layout:
 
 Set up SAML SSO in n8n with Okta.
 
-{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/9DXSTQsxYGisAV8xk6p4/" %}
+{% hint style="info" %}
+**Feature availability**
+
+SAML is available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+You need to be an instance owner or admin to enable and configure SAML.
+{% endhint %}
 
 {% hint style="info" %}
 **Workforce Identity and Customer Identity**

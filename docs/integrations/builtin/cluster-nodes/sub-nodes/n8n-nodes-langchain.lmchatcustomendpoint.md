@@ -29,7 +29,15 @@ On this page, you'll find the node parameters for the Custom Endpoint Chat Model
 Refer to the [Custom Model Endpoint credentials documentation](../../credentials/custommodelendpoint.md) for authentication information for this node.
 {% endhint %}
 
-{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/X6JM1Mgg5iwvZLDpGEB0/" %}
+{% hint style="info" %}
+**Parameter resolution in sub-nodes**
+
+Sub-nodes behave differently to other nodes when processing multiple items using an expression.
+
+Most nodes, including root nodes, take any number of items as input, process these items, and output the results. You can use expressions to refer to input items, and the node resolves the expression for each item in turn. For example, given an input of five `name` values, the expression `{{ $json.name }}` resolves to each name in turn.
+
+In sub-nodes, the expression always resolves to the first item. For example, given an input of five `name` values, the expression `{{ $json.name }}` always resolves to the first name.
+{% endhint %}
 
 To send a single prompt in a workflow rather than attach a model to an agent, use the [**Custom Model Endpoint**](../../app-nodes/n8n-nodes-langchain.custommodelendpoint.md) node instead.
 
@@ -161,7 +169,7 @@ Refer to the OpenAI API reference for the request and response format these endp
 
 To move an existing workflow from the OpenAI Chat Model sub-node with a Base URL override, see [Moving from the OpenAI node with a custom Base URL](../../credentials/custommodelendpoint.md#moving-from-the-openai-node-with-a-custom-base-url).
 
-{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/mjXhKRIw98UJ5hk9LWBl/" %}
+View n8n's [Advanced AI](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/integrate-ai) documentation.
 
 ## Common issues
 

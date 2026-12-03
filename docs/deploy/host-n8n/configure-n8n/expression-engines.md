@@ -10,7 +10,7 @@ layout:
 
 # Expression engines
 
-The expression engine is the part of n8n that evaluates [expressions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/work-with-data/expressions-versus-data-nodes). On a self-hosted instance, you choose which engine runs them and how it's limited.
+The expression engine is the part of n8n that evaluates [expressions](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/work-with-data/expressions-versus-data-nodes). On a self-hosted instance, you choose which engine runs them and how it's limited.
 
 Use this page to:
 
@@ -76,7 +76,7 @@ The sandboxed engines work on a copy of your workflow data. The `legacy` engine 
 
 Class instances usually only exist while the data is in memory. After n8n saves and reloads execution data, the data is plain JSON and gives the same result on every engine. This happens in queue mode, for example, or when you open a past execution.
 
-`extractUrlPath()` can give a different result across engines for host names with non-ASCII characters and for some `file:` URLs. Refer to [String](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/work-with-data/transform-data/expression-reference/string).
+`extractUrlPath()` can give a different result across engines for host names with non-ASCII characters and for some `file:` URLs. Refer to [String](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/work-with-data/transform-data/expression-reference/string).
 
 ### Examples of expressions to change
 
@@ -195,7 +195,7 @@ An expression qualifies for native evaluation when it only uses the following:
 * Text, number, and array methods that don't change the value they're called on, such as `toUpperCase()`, `trim()`, `includes()`, `replace()`, `slice()`, `toFixed()`, `join()`, and `concat()`.
 * `some()`, `every()`, `find()`, `filter()`, and `map()` with a one-parameter arrow function, such as `$json.items.filter(i => i.active)`.
 * Number-like fields of `$now` and `$today`, such as `$now.year` or `$now.toMillis()`.
-* Most n8n [data transformation functions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/work-with-data/transform-data/expression-reference), except the ones for dates.
+* Most n8n [data transformation functions](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/work-with-data/transform-data/expression-reference), except the ones for dates.
 
 Anything else goes to the engine, unchanged. This includes function definitions, nested arrow functions, methods that change an array such as `sort()` or `push()`, date functions, `$jmespath()`, and reads of `$execution` or `$workflow`.
 

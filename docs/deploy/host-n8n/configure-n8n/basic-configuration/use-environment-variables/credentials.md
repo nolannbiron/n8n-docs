@@ -56,7 +56,7 @@ Enable credential overwrites using the following environment variables. Refer to
 
 ## OAuth client registration
 
-Configure how n8n identifies itself to OAuth2 servers when a credential registers its client automatically. Refer to [Automatic OAuth client registration](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/automatic-oauth-client-registration) for details.
+Configure how n8n identifies itself to OAuth2 servers when a credential registers its client automatically. Refer to [Automatic OAuth client registration](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-credentials/automatic-oauth-client-registration) for details.
 
 | Variable | Type  | Default  | Description |
 | :------- | :---- | :------- | :---------- |

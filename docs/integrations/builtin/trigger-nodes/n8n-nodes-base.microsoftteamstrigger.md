@@ -146,7 +146,7 @@ Before n8n 2.47.0, and in n8n 3.0.x, the publish fails with the Microsoft Graph 
 
 ### When to unpublish and publish the workflow again
 
-From n8n 2.47.0 and n8n 3.1.0, the Microsoft Teams Trigger node cleans up its own subscriptions. You still need to [unpublish the workflow](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/save-and-publish-workflows#how-to-unpublish-a-workflow) and publish it again once in cases such as these:
+From n8n 2.47.0 and n8n 3.1.0, the Microsoft Teams Trigger node cleans up its own subscriptions. You still need to [unpublish the workflow](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/understand-workflows/save-and-publish-workflows#how-to-unpublish-a-workflow) and publish it again once in cases such as these:
 
 **The trigger receives no events after you upgrade.** A workflow that you published before n8n 2.47.0, or in n8n 3.0.x, can keep a subscription that the trigger can't use. The trigger doesn't replace that subscription by itself. When the subscription expires, the trigger still receives no events. To fix it, unpublish the workflow and publish it again. From n8n 2.50.0 and n8n 3.4.0, if you self-host n8n and set `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` to `false`, restarting n8n replaces the subscription instead. n8n 3.0.x to 3.3.x don't include this behavior. The publication service is on by default.
 

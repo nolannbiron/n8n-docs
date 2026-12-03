@@ -315,7 +315,7 @@ Publish (activate) a workflow to make it available for production execution. Thi
 
 * From n8n 2.50.0, when the workflow publication service is on, `publish_workflow` waits up to five seconds for n8n to activate the triggers of the requested version. If activation doesn't finish in that time, the response has `success: false` and `publicationStatus.status` is `"in_progress"`.
 * When `N8N_USE_WORKFLOW_PUBLICATION_SERVICE` is `false`, the response has no `publicationStatus`. In multi-main mode, `publish_workflow` can return `success: true` before the leader registers the triggers.
-* From n8n 2.50.0, an instance can require an approved review for every new version of a team project workflow. [Workflow reviews](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/workflow-reviews) are an Enterprise feature in Preview. When this policy is on, `publish_workflow` rejects a version with no approved review. The response has `success: false`, `reason: "review_required"`, and the `versionId` of the version. `publish_workflow` can't submit a review. Submit the version for review in the n8n editor, then call `publish_workflow` after a reviewer approves it. This rule applies to all users, including instance owners and admins. It doesn't apply to workflows in a personal space.
+* From n8n 2.50.0, an instance can require an approved review for every new version of a team project workflow. [Workflow reviews](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/manage-workflows/workflow-reviews) are an Enterprise feature in Preview. When this policy is on, `publish_workflow` rejects a version with no approved review. The response has `success: false`, `reason: "review_required"`, and the `versionId` of the version. `publish_workflow` can't submit a review. Submit the version for review in the n8n editor, then call `publish_workflow` after a reviewer approves it. This rule applies to all users, including instance owners and admins. It doesn't apply to workflows in a personal space.
 
 ***
 
@@ -2589,7 +2589,7 @@ The skill tools are available from n8n 2.45.0. In n8n 2.45, the search tool has 
 Skills are part of agentic context management, which is in Preview and may change in future releases.&#x20;
 {% endhint %}
 
-[Skills](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills) are instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. MCP clients, such as Claude Code, can find, read, create, change, and delete the skills the current user has access to. They can also import skills from a public GitHub repository.
+[Skills](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/agentic-context-management/skills) are instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. MCP clients, such as Claude Code, can find, read, create, change, and delete the skills the current user has access to. They can also import skills from a public GitHub repository.
 
 Two OAuth scopes cover these tools:
 

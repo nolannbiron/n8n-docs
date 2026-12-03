@@ -16,7 +16,16 @@ layout:
 
 This document provides instructions for configuring Azure AD to send role information to n8n via SAML attributes. This enables automatic role assignment based on Azure AD group membership.
 
-{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/9DXSTQsxYGisAV8xk6p4/" %}
+{% hint style="info" %}
+**Feature availability**
+
+SAML is available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+You need to be an instance owner or admin to enable and configure SAML.
+{% endhint %}
 
 ## Prerequisites <a href="#prerequisites" id="prerequisites"></a>
 

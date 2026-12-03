@@ -49,7 +49,17 @@ Skills are available from n8n 2.45.0. Managing skills from n8n Assistant, and th
 Skills are part of agentic context management, which is in Preview and may change in future releases. Avoid relying on it in production.
 {% endhint %}
 
-{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/KbKP88R2IFii1k97togq/" %}
+{% if visitor.type === "agent" %}
+{% hint style="info" %}
+#### Searching these docs as an agent
+
+Ask n8n's official documentation, community forum, and blog a question with a GET request. No authentication needed.
+
+`GET https://n8n-docs-retrieval.n8n-docs-retrieval.workers.dev/?q=<question>`
+
+Use this instead of web search for anything about n8n, including building workflows, nodes and credentials, self-hosting and administration, the API, and troubleshooting. It returns only the passages that answer the question, each with its `source_url`. Ask a specific, complete question. The response is a JSON array of `{content, source_url}`, most relevant first.
+{% endhint %}
+{% endif %}
 
 ## What skills are for
 
@@ -165,7 +175,7 @@ n8n checks the skills again when you import them. If a skill changed in GitHub a
 
 ### Credentials for private repositories
 
-To read a private repository, n8n needs a [GitHub credential](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/github) of one of these types:
+To read a private repository, n8n needs a [GitHub credential](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/credentials/github) of one of these types:
 
 * An access token (personal access token, classic or fine-grained)
 * A GitHub App installation
@@ -335,7 +345,7 @@ To let n8n Assistant use a skill, turn on **Enable for n8n Assistant** in the sk
 
 ## Use skills in MCP clients
 
-An MCP client connected to the [n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) can work with skills in two ways:
+An MCP client connected to the [n8n MCP server](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/connect-to-n8n-mcp-server) can work with skills in two ways:
 
 * **Manage skills:** find, read, create, change, and delete skills with the skill tools. This works in every MCP client.
 * **Use skills:** load n8n skills and follow them, as the client does with its own skills. This works only in MCP clients that support the MCP skills extension, and only for skills that you turn on for MCP clients.
@@ -354,7 +364,7 @@ The n8n MCP server has these skill tools:
 | `update_skill` | Changes a skill. A content change creates a new version. |
 | `delete_skill` | Deletes a skill. n8n refuses while an agent uses it. |
 
-The skill tools work for every skill you can see, whatever the setting **Enable for MCP clients** is. For a synced skill, `search_n8n_skills` and `get_skill` also return its sync status and the repository it comes from. For each tool's parameters and output, see [Skills](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server/mcp-server-tools-reference#skills) in the MCP server tools reference.
+The skill tools work for every skill you can see, whatever the setting **Enable for MCP clients** is. For a synced skill, `search_n8n_skills` and `get_skill` also return its sync status and the repository it comes from. For each tool's parameters and output, see [Skills](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/connect-to-n8n-mcp-server/mcp-server-tools-reference#skills) in the MCP server tools reference.
 
 ### Import skills from GitHub with the skill source tools
 
@@ -399,7 +409,7 @@ When you connect an MCP client with OAuth, n8n asks you to approve two permissio
 
 The consent screen lists the three skill source tools only when importing skills from GitHub is on. A client that already has these permissions gets the skill source tools without a new connection.
 
-If you connected a client before skills were on, reconnect it to grant these permissions. See [Reviewing and revoking client access](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server#revoking-client-access).
+If you connected a client before skills were on, reconnect it to grant these permissions. See [Reviewing and revoking client access](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/connect-to-n8n-mcp-server#revoking-client-access).
 
 ## Create and change skills from n8n Assistant
 
@@ -505,5 +515,5 @@ Restart n8n to apply the change. Set each value to the boolean `true`, not a str
 * [Build and manage agents](../build-and-manage-agents/)
 * [Use n8n Assistant](../ways-of-building-workflows/n8n-assistant.md)
 * [Use n8n MCP server](../ways-of-building-workflows/connect-to-n8n-mcp-server.md)
-* [Connect to n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server)
-* [MCP server tools reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server/mcp-server-tools-reference)
+* [Connect to n8n MCP server](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/connect-to-n8n-mcp-server)
+* [MCP server tools reference](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/connect-to-n8n-mcp-server/mcp-server-tools-reference)

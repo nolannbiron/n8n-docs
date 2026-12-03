@@ -15,7 +15,7 @@ By default, n8n sends only workflow, node, and agent spans to your OTLP endpoint
 {% hint style="info" %}
 **Preview status**
 
-OpenTelemetry tracing is in Preview and may change in future releases. Avoid relying on it in production workflows. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+OpenTelemetry tracing is in Preview and may change in future releases. Avoid relying on it in production workflows. Refer to [Understand feature availability](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
 {% hint style="info" %}
@@ -57,7 +57,7 @@ export N8N_OTEL_TRACES_SAMPLE_RATE=0.1
 n8n uses a trace ID ratio sampler, so the same trace ID is either fully sampled or fully dropped across all spans in the trace.
 
 {% hint style="info" %}
-By default, n8n only outputs traces for [production executions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/understand-executions/types-of-executions). To output traces for all workflow executions, set `N8N_OTEL_TRACES_PRODUCTION_ONLY=false`.
+By default, n8n only outputs traces for [production executions](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/understand-workflows/understand-executions/types-of-executions). To output traces for all workflow executions, set `N8N_OTEL_TRACES_PRODUCTION_ONLY=false`.
 {% endhint %}
 
 ## Reduce span volume <a href="#reduce-span-volume" id="reduce-span-volume"></a>
@@ -136,7 +136,7 @@ You can turn on these extra sources. Each one needs OpenTelemetry tracing turned
 | :----- | :------------------- | :------ | :---------------- |
 | Expressions | `N8N_EXPRESSION_ENGINE_TRACES_ENABLED` | `false` | `expression.evaluate`, for each expression that fails, takes longer than the slow threshold, or falls in the sample |
 | Daytona sandbox | `N8N_DAYTONA_TRACING_ENABLED` | `false` | One span per Daytona client call that an AI agent makes, named `<class>.<method>`, for example `Daytona.create` |
-| Microsoft Agent 365 | `N8N_MICROSOFT_AGENT_365_TRACING_ENABLED` | `false` | `invoke_agent <agent-name>` and `agents.*` spans from the [**Microsoft Agent 365 Trigger** node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.microsoftagent365trigger) |
+| Microsoft Agent 365 | `N8N_MICROSOFT_AGENT_365_TRACING_ENABLED` | `false` | `invoke_agent <agent-name>` and `agents.*` spans from the [**Microsoft Agent 365 Trigger** node](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.microsoftagent365trigger) |
 
 To turn on a source:
 

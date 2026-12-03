@@ -72,7 +72,7 @@ To keep this data, transfer it to another project first. You can also delete the
 
 ## Favorite a project <a href="#favorite-a-project" id="favorite-a-project"></a>
 
-You can favorite a team project to pin it for quick access. Open the project and select the star icon in the project header, or select its **Options menu** <img src="../../.gitbook/assets/three-dot-options-menu.png" alt="Options menu icon" data-size="line"> and select **Favorite**. See [Favorite items](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/favorite-items) for details, including how to favorite workflows, folders, and data tables the same way.
+You can favorite a team project to pin it for quick access. Open the project and select the star icon in the project header, or select its **Options menu** <img src="../../.gitbook/assets/three-dot-options-menu.png" alt="Options menu icon" data-size="line"> and select **Favorite**. See [Favorite items](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/manage-workflows/favorite-items) for details, including how to favorite workflows, folders, and data tables the same way.
 
 ## Related resources
 
