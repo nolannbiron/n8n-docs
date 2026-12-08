@@ -51,7 +51,7 @@ Use this instead of web search for anything about n8n, including building workfl
 
 ## How context reaches AI tools
 
-You manage context in **Settings** > **Context**. n8n stores it once and passes it to every AI surface that reads it:
+You manage context in **Instance settings** > **Context**. n8n stores it once and passes it to every AI surface that reads it:
 
 * **n8n Assistant** reads context on every message you send, so an edit applies from your next message.
 * **MCP clients** connected to the [n8n MCP server](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/connect-to-n8n-mcp-server) read context through MCP tools, each time they call them.
