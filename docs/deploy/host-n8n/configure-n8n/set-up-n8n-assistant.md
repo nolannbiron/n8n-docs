@@ -433,13 +433,13 @@ To change the instance setting:
 2. Open **Instance settings > Agents**.
 3. Turn **Enable Agents** on or off.
 
-n8n saves this choice across restarts and license changes. The setting is separate from **Instance settings > Assistant**. Turning agents off blocks new runs and cancels queued messages for future runs. Active runs can finish. See [Enable or disable agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#enable-or-disable-agents) for details.
+n8n saves this choice across restarts and license changes. The setting is separate from **Instance settings > Assistant**. Turning agents off blocks new runs and cancels queued messages for future runs. Active runs can finish. See [Enable or disable agents](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents#enable-or-disable-agents) for details.
 
 The `agents` module loads by default. If you disabled it with `N8N_DISABLED_MODULES`, remove `agents` from that list and restart n8n to restore the settings page and n8n Assistant. Module environment variables don't override the saved agents setting.
 
 ### Shared sandbox and optional features
 
-Use **Instance settings > Agents > Shared sandbox** to [configure the sandbox connection](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#configure-the-shared-sandbox). Agents and n8n Assistant use the same connection. Changes affect both features. You can configure it while either feature is off.
+Use **Instance settings > Agents > Shared sandbox** to [configure the sandbox connection](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents#configure-the-shared-sandbox). Agents and n8n Assistant use the same connection. Changes affect both features. You can configure it while either feature is off.
 
 The shared sandbox editor requires the `instance-ai` module, which also loads by default. If you excluded it with `N8N_DISABLED_MODULES`, remove it from that list and restart n8n. You can keep n8n Assistant off in **Instance settings > Assistant**. You can also configure the sandbox with environment variables.
 

@@ -99,7 +99,7 @@ Template messages are messages Meta approved in advance. The agent uses them to 
 The agent can use templates that meet all these conditions:
 
 * Meta approved the template.
-* The template is in the **Utility** category. To send **Marketing** or **Authentication** templates, use the [WhatsApp Business Cloud node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/app-nodes/n8n-nodes-base.whatsapp) in a workflow instead.
+* The template is in the **Utility** category. To send **Marketing** or **Authentication** templates, use the [WhatsApp Business Cloud node](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/app-nodes/n8n-nodes-base.whatsapp) in a workflow instead.
 * The header, if any, is text without placeholders.
 * The buttons, if any, don't need values: quick reply, phone number, or a static URL.
 

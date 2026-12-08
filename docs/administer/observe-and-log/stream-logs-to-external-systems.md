@@ -245,7 +245,7 @@ To stream all six, subscribe your destination to `n8n.audit.promotions`. In **In
 The enabled and disabled events are available from n8n 2.47.0. The updated event is available from n8n 2.49.0.
 {% endhint %}
 
-These audit events record when an instance owner or admin turns [API rate limits](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/rate-limits) on or off, or changes a limit or a window. The changes can come from **Instance settings** > **Policies** or the n8n public API.
+These audit events record when an instance owner or admin turns [API rate limits](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/n8n-api/rate-limits) on or off, or changes a limit or a window. The changes can come from **Instance settings** > **Policies** or the n8n public API.
 
 | Event name | Sent when |
 | --- | --- |
@@ -271,7 +271,7 @@ To stream all three, subscribe your destination to `n8n.audit.public-api-rate-li
 MCP audit events are available from n8n 2.34.0.
 {% endhint %}
 
-The three **MCP** audit events cover the instance MCP server, which you turn on in **Instance settings** > **Instance-level MCP**. They don't cover workflows that use the **MCP Server Trigger** node. See [Connect to n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) for the difference between the two.
+The three **MCP** audit events cover the instance MCP server, which you turn on in **Instance settings** > **Instance-level MCP**. They don't cover workflows that use the **MCP Server Trigger** node. See [Connect to n8n MCP server](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/connect-to-n8n-mcp-server) for the difference between the two.
 
 | Event name | Sent when |
 | --- | --- |
