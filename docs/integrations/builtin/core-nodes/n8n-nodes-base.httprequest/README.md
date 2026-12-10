@@ -20,7 +20,7 @@ layout:
 
 The **HTTP Request** node calls any REST API, so you can query data from an app or service that doesn't have a dedicated n8n node.
 
-You can use the **HTTP Request** node as a regular node or attached to an [**AI Agent**](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/tools-agent.md) node to use as a [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/understand-ai-components/how-tools-work). When using this node, you're creating a REST API call. You need some understanding of basic API terminology and concepts.
+You can use the **HTTP Request** node as a regular node or attached to an [**AI Agent**](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/tools-agent.md) node to use as a [tool](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/integrate-ai/understand-ai-components/how-tools-work). When using this node, you're creating a REST API call. You need some understanding of basic API terminology and concepts.
 
 You can create an HTTP request two ways: configure the [node parameters](#node-parameters) or [import a curl command](#import-curl-command).
 
@@ -348,7 +348,7 @@ From node version 4.5, the item also has a `details` object with the error `mess
 
 ## Tool-only options <a href="#tool-only-options" id="tool-only-options"></a>
 
-The following options are only available when attached to an [**AI Agent**](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/tools-agent.md) node as a [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/understand-ai-components/how-tools-work). Node versions 3 to 4.5 work as a tool.
+The following options are only available when attached to an [**AI Agent**](../../cluster-nodes/root-nodes/n8n-nodes-langchain.agent/tools-agent.md) node as a [tool](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/integrate-ai/understand-ai-components/how-tools-work). Node versions 3 to 4.5 work as a tool.
 
 ### Optimize Response <a href="#optimize-response" id="optimize-response"></a>
 

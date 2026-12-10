@@ -107,7 +107,7 @@ The Webhook node supports standard [HTTP Request Methods](https://developer.mozi
 {% hint style="info" %}
 **Webhook max payload**
 
-The webhook maximum payload size is 16MB. If you're self-hosting n8n, you can change this using the [endpoint environment variable](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints) `N8N_PAYLOAD_SIZE_MAX`.
+The webhook maximum payload size is 16MB. If you're self-hosting n8n, you can change this using the [endpoint environment variable](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints) `N8N_PAYLOAD_SIZE_MAX`.
 {% endhint %}
 
 ### Path <a href="#path" id="path"></a>
