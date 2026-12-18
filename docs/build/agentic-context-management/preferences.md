@@ -23,7 +23,8 @@ layout:
   anchors:
     visible: true
 tags:
-  - preview
+  - tag: preview
+    primary: true
 ---
 
 # Preferences
@@ -279,6 +280,7 @@ Check that the preference's scope covers the project you're working in. In n8n A
 
 * [Agentic context management](./)
 * [Skills](skills.md)
+* [Collections](collections.md)
 * [Use n8n Assistant](../ways-of-building-workflows/n8n-assistant.md)
 * [Use n8n MCP server](../ways-of-building-workflows/connect-to-n8n-mcp-server.md)
 * [Connect to n8n MCP server](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/connect-to-n8n-mcp-server)

@@ -86,7 +86,7 @@ This page lists environment variables for customizing endpoints in n8n.
 | `N8N_METRICS_INCLUDE_ENCRYPTION_METRICS` | Boolean | `false` | Whether to include metrics for decryption and key-lookup latency. Available from n8n 2.40.0. |
 | `N8N_METRICS_INCLUDE_MCP_POST_SAVE_METRICS` | Boolean | `false` | Whether to include metrics for failures after the MCP workflow builder saves a workflow. Available from n8n 2.41.0. |
 | `N8N_METRICS_INCLUDE_AGENT_METRICS` | Boolean | `false` | Whether to include metrics for agent runs, including n8n Assistant runs. They cover run counts and duration, tool calls, token use, and estimated cost. Available from n8n 2.50.0. |
-| `N8N_METRICS_INCLUDE_EXECUTION_LEDGER_METRICS` | Boolean | `false` | Whether to include the `n8n_execution_ledger_*` metrics: rows not yet processed, the time of the last successful run, and failures by step. Main instances only, and only when you enable the execution ledger. Available from n8n 2.50.0. |
+| `N8N_METRICS_INCLUDE_EXECUTION_LEDGER_METRICS` | Boolean | `false` | Whether to expose [execution ledger metrics](../../../keep-n8n-running/troubleshoot-execution-counts.md#execution-ledger-metrics) on main instances when the execution ledger is on. Backlog and fold metrics are available from n8n 2.50.0. The `n8n_execution_ledger_parked_rows` metric reports parked rows by step and is available from n8n 3.7.0. |
 | `N8N_ENDPOINT_REST` | String | `rest` | The path used for REST endpoint. |
 | `N8N_ENDPOINT_WEBHOOK` | String | `webhook` | The path used for webhook endpoint. |
 | `N8N_ENDPOINT_WEBHOOK_TEST` | String | `webhook-test` | The path used for test-webhook endpoint. |
@@ -95,7 +95,9 @@ This page lists environment variables for customizing endpoints in n8n.
 | `N8N_ENDPOINT_FORM_TEST` | String | `form-test` | The path used for the test-form endpoint. |
 | `N8N_ENDPOINT_FORM_WAIT` | String | `form-waiting` | The path used for the waiting-form endpoint. |
 | `N8N_ENDPOINT_HEALTH` | String | `healthz` | The path used for health check endpoint. |
+| `N8N_ENDPOINT_AGENT_WEBHOOK` | String | `agent-webhook` | The path used for the endpoint of the agent API channel. Available from n8n 2.49.0. See [Manage the API channel](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/api/manage-the-api-channel#self-hosted-configuration). |
 | `N8N_WEBHOOK_URL` | String | - | Sets the base URL for both test and production webhooks when running n8n behind a reverse proxy. Use this instead of the `N8N_ENDPOINT_*` variables above, which set only the endpoint _path_, not a URL. See [Configure webhook URLs with reverse proxy](../configuration-examples/configure-webhook-urls-with-reverse-proxy.md). |
+| `N8N_AGENT_WEBHOOK_URL` | String | - | Sets the base URL for the endpoint of the agent API channel. When unset, n8n uses the editor base URL, then `N8N_WEBHOOK_URL`. Only main instances serve this endpoint, so set it when `N8N_WEBHOOK_URL` points at webhook processes. Available from n8n 2.49.0. |
 | `WEBHOOK_URL` (deprecated) | String | - | Deprecated from n8n 2.35.0; alias of `N8N_WEBHOOK_URL`. Still works, but n8n logs a deprecation warning on startup. |
 | `N8N_DISABLE_PRODUCTION_MAIN_PROCESS` | Boolean | `false` | Disable production webhooks from main process. This helps ensure no HTTP traffic load to main process when using webhook-specific processes. |
 

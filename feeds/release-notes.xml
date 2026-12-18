@@ -6,7 +6,295 @@
 <atom:link href="https://raw.githubusercontent.com/n8n-io/n8n-docs/main/feeds/release-notes.xml" rel="self" type="application/rss+xml"/>
 <description>Feature-level updates from n8n releases: what shipped in the editor and the integration nodes.</description>
 <language>en</language>
-<lastBuildDate>Wed, 02 Dec 2026 14:00:59 GMT</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 14:00:57 GMT</lastBuildDate>
+<item>
+<title>Upload skills from a ZIP in Skills Hub</title>
+<link>https://github.com/n8n-io/n8n/pull/47458</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/47458</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.7</category>
+<description>Settings &gt; Context &gt; Skills now supports uploading skills from a ZIP file, in addition to existing folder and SKILL.md uploads. A ZIP with one skill opens the standard skill form; ZIPs with multiple skills let you preview each skill's SKILL.md and references, choose which to import, and select a scope. Invalid skills are flagged before saving, and if a save fails later, the dialog retains only the failed skills for retry.</description>
+</item>
+<item>
+<title>Add Review with Assistant to the workflow menu</title>
+<link>https://github.com/n8n-io/n8n/pull/47076</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/47076</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.7</category>
+<description>Added a &quot;Review with Assistant&quot; item to the workflow editor's ... menu, listed above Version history and Settings. Clicking it saves the workflow and opens an Assistant thread that reviews the workflow for improvements without making changes. A one-time hint points users to the feature. The item is disabled for new, unsaved workflows and hidden for archived workflows and within the Assistant view itself. Requires the Assistant to be enabled and set up.</description>
+</item>
+<item>
+<title>Move promotion reviews to the Environments settings page</title>
+<link>https://github.com/n8n-io/n8n/pull/46765</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/46765</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.7</category>
+<description>The Promotion reviews settings card has moved from Settings &gt; Policies to Settings &gt; Environments, appearing after the Environments section. The card itself is unchanged, including its Require approval and Who can approve options; only its location has changed, keeping related environment promotion settings together.</description>
+</item>
+<item>
+<title>Group workflow settings into sections</title>
+<link>https://github.com/n8n-io/n8n/pull/46712</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/46712</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.7</category>
+<description>The Workflow Settings dialog now groups settings into five clear sections: Executions, Access, Execution data, Insights, and Observability, each shown as a labeled panel. This makes it easier to scan and find a specific setting. Access and Observability sections only appear when relevant (sharing/MCP or OpenTelemetry licence). The dialog also adapts to narrower windows, stacking labels above controls for better readability.</description>
+</item>
+<item>
+<title>Add stage selection on tool guardrails modal</title>
+<link>https://github.com/n8n-io/n8n/pull/46695</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/46695</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.7</category>
+<description>The tool guardrail modal now lets builders override a guardrail's default execution stage via a new &quot;When it runs&quot; selector, showing the kind's default plus any other allowed stage (e.g. narrowing a keywords guardrail to before- or after-only). Saved configs no longer write stage or response values when they match the kind's defaults, and the modal blocks saving if a loaded config has an unsupported stage or response, prompting the builder to pick a valid option.</description>
+</item>
+<item>
+<title>Add Fix with Assistant button to agent session errors</title>
+<link>https://github.com/n8n-io/n8n/pull/46571</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/46571</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.7</category>
+<description>Agent session timelines now show a &quot;Fix with Assistant&quot; button on failed execution rows and expanded tool error details. Clicking it opens the Agent builder with the Assistant panel ready and a pre-filled prompt referencing the session, so you can quickly ask the Assistant to diagnose and fix the error. The button is hidden for interrupted runs, budget stops, users without edit access, or when the Assistant isn't set up.</description>
+</item>
+<item>
+<title>Test agent schedules in Preview</title>
+<link>https://github.com/n8n-io/n8n/pull/45276</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/45276</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.7</category>
+<description>You can now test an agent schedule directly from Preview. Each schedule chip gets a play button and a 'Test now' context menu option, plus the existing Preview button in the schedule modal now works the same way. Testing starts a fresh session, sends the schedule's objective formatted as a real scheduled run, and streams the run live. The session runs once, shows a locked composer with a notice, and offers 'Run again' or 'Chat with the agent' afterward. Works even on deactivated schedules or unsaved edits.</description>
+</item>
+<item>
+<title>Nextcloud Node: Return the file ID from folder listings</title>
+<link>https://github.com/n8n-io/n8n/pull/45114</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/45114</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.7</category>
+<description>The Nextcloud node's Folder List operation (version 1.2) now returns a stable fileId for every item, plus an uploadTime for files. This lets you chain a folder listing directly into File Update by ID, matching the fileId already returned by Search and Create From Text. Note: workflows using auto-mapping (e.g. to Postgres or Google Sheets) may need updates since new fields are added.</description>
+</item>
+<item>
+<title>MySQL Node: Take Update and Upsert columns through a resource</title>
+<link>https://github.com/n8n-io/n8n/pull/46388</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/46388</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The MySQL node (version 2.7, now default) now configures Update and Insert or Update operations through a Columns resource mapper, matching how the Postgres node works, instead of separate Data Mode, Column to Match On, and Values to Send fields. This fixes silent failures when copying column mappings from Postgres workflows and adds clear errors when the match value is missing or blank. Workflows saved on version 2.6 or earlier keep working unchanged.</description>
+</item>
+<item>
+<title>Use a switch for Auto refresh on execution and agent session lists</title>
+<link>https://github.com/n8n-io/n8n/pull/46381</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/46381</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The &quot;Auto refresh&quot; control on the executions list, the workflow executions sidebar, and the agent sessions list is now a switch instead of a checkbox. This better reflects its immediate on/off effect and avoids visual confusion with the row-selection checkboxes on the executions list. Behavior and functionality remain unchanged, only the control's appearance differs.</description>
+</item>
+<item>
+<title>Add Assistant tab to the Command Bar</title>
+<link>https://github.com/n8n-io/n8n/pull/46268</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/46268</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The Command Bar (Cmd+K) now has an Assistant tab, letting you quickly find and reopen recent Assistant chats, similar to workflows and agents. The All tab's three separate Assistant entries are consolidated into a single &quot;New Assistant chat&quot; command, with chat history moved to its own tab. The tab shows the 100 most recent Assistant chats and, when enabled, the 10 most recent Assistant agent chats; older chats aren't searchable. Both the tab and command are hidden if the Assistant isn't available.</description>
+</item>
+<item>
+<title>Select a credential in the Apply preview and preselect only changes</title>
+<link>https://github.com/n8n-io/n8n/pull/46254</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/46254</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The Apply preview now lets you select and apply an individual credential on its own, without needing to include unchanged workflows that use it. Missing credentials appear on the bindings screen even if unused by any workflow, and an 'Applied' state shows when adding bindings completes the change. Promote and Apply previews now select only actually changed resources on load, no longer auto-selecting unchanged workflows, giving a cleaner, more precise change selection experience.</description>
+</item>
+<item>
+<title>Nextcloud Node: Return Folder List paths with a leading slash in version 1.2</title>
+<link>https://github.com/n8n-io/n8n/pull/46172</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/46172</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>Added version 1.2 to the Nextcloud node. In this version, the Folder List operation returns file and folder paths with a leading slash and no trailing slash (e.g. /folder/file.txt, /folder/sub), matching Search and Create From Text. Existing Folder List 1.1 nodes keep their original path format for backward compatibility, so existing workflows won't break.</description>
+</item>
+<item>
+<title>Show suggested channel and tool icons in Agent builder empty states</title>
+<link>https://github.com/n8n-io/n8n/pull/46061</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/46061</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The Agent builder's empty states now show small icon hints for commonly used channels and tools. The Triggers section suggests Slack, Telegram, and Discord icons when no channel is connected (n8n Chat doesn't count as a connected channel), while the Tools section suggests Gmail, Google Sheets, Notion, and Google Calendar when no tool is added. Icons disappear once a channel or tool is connected, helping users discover popular integrations faster.</description>
+</item>
+<item>
+<title>MySQL Node: Add Load Rows With LOAD DATA option to Insert</title>
+<link>https://github.com/n8n-io/n8n/pull/46056</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/46056</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The MySQL node's Insert operation (v2.5+) now has a Load Rows With LOAD DATA option. When enabled, all input items are sent in a single bulk LOAD DATA statement instead of a built INSERT, avoiding failures from max_allowed_packet and placeholder limits on large datasets. Requires the server to have local_infile enabled; returns one output item with affectedRows and warnings, and supports Skip on Conflict.</description>
+</item>
+<item>
+<title>Microsoft Agent 365 Trigger Node: Remove preview notice and beta tag</title>
+<link>https://github.com/n8n-io/n8n/pull/46015</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/46015</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The Microsoft Agent 365 Trigger node is now production ready. It no longer displays the early preview notice linking to the Frontier program in its settings, and the &quot;Beta&quot; tag has been removed from the node panel search results.</description>
+</item>
+<item>
+<title>Custom Model Endpoint Node: Add the Responses API format</title>
+<link>https://github.com/n8n-io/n8n/pull/45769</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/45769</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The Custom Model Endpoint node now has an API Format field, letting you call the /responses endpoint in addition to /chat/completions. Choosing Responses swaps the Messages list for Instructions and Input fields, and adds options like Max Output Tokens, Reasoning Summary, Store Response, Truncation, Previous Response ID and Metadata. Existing nodes default to Chat Completions and keep working unchanged. Error handling also improved: gateway failures now surface clear messages, and refusals are reported as their own field on both formats.</description>
+</item>
+<item>
+<title>Redesign the agent session list and its rows</title>
+<link>https://github.com/n8n-io/n8n/pull/45422</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/45422</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The agent session list has been redesigned: sub-agent sessions now nest under their parent, and running sessions show a live activity label (reasoning, responding, or tool call) without exposing message or tool content. Completed rows display session origin, relative date, and compact token counts, with full usage, cost, and timing details in tooltips. You can test an agent from an empty session list, reopen eligible sessions in preview, copy session IDs, and use Fix error to send a failed session to the Assistant.</description>
+</item>
+<item>
+<title>Make @-mentions in the Assistant available to everyone</title>
+<link>https://github.com/n8n-io/n8n/pull/45226</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/45226</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>@-mentions in the n8n Assistant are now available to all users, removing the previous feature flag. You can type @ in the composer to mention and attach workflows, nodes, or agents, both on a new conversation and within existing threads, including node-level context being sent to the model. This works on both the standard and Agents runtimes.</description>
+</item>
+<item>
+<title>Nextcloud Node: Add a File Update operation</title>
+<link>https://github.com/n8n-io/n8n/pull/45060</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/45060</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The Nextcloud node now supports a File → Update operation, letting you replace a file's content, rename it within its folder, or both, without accidentally creating a new file. The file can be located by path or by file ID. An optional ETag check lets the operation stop safely if the file changed since it was last read, avoiding overwriting unintended changes.</description>
+</item>
+<item>
+<title>Explain the disabled Apply and Promote button with a tooltip</title>
+<link>https://github.com/n8n-io/n8n/pull/45038</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/45038</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The disabled Apply and Promote button in the promotion changes preview now shows a tooltip explaining why it's disabled, such as unresolved blockers, workflows or folders moved between projects, no selected changes, or nothing to apply or promote. The button remains keyboard-focusable while disabled, so the tooltip appears on both hover and keyboard focus, improving clarity and accessibility.</description>
+</item>
+<item>
+<title>Nextcloud Node: Add a Search operation for files and folders</title>
+<link>https://github.com/n8n-io/n8n/pull/44963</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44963</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The Nextcloud node now has a Search operation for folders, letting you find files and folders by name, MIME type, and modification or upload date. Results include subfolders automatically, are sorted newest first, and return the same fields as Folder List plus fileId and uploadTime. Folder List and Create From Text also gained consistent path formatting and item output fields.</description>
+</item>
+<item>
+<title>Confirm the unresolved dependencies of a Promote or an Apply</title>
+<link>https://github.com/n8n-io/n8n/pull/44942</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44942</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>Promote and Apply now confirm unresolved dependencies before publishing. Promote and Apply dialogs warn which selected workflows can't be published because dependencies can't be promoted or don't exist on the target, naming what each workflow is missing. Confirming proceeds anyway; a changed dependency list forces a reload instead of pushing. The review screen gains an Issues tab listing unresolved dependencies, and result toasts report how many dependencies were excluded or still missing.</description>
+</item>
+<item>
+<title>Microsoft Teams Trigger Node: Add message filters</title>
+<link>https://github.com/n8n-io/n8n/pull/44815</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44815</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The Microsoft Teams Trigger node now supports optional message filters: Keyword, Mentions Me, Skip Bot Messages and Skip System Messages. When enabled, the node reads the message once and only starts an execution if it passes; with all filters off (the default), behavior and item shape are unchanged. Mentions Me requires a delegated OAuth2 credential and is blocked when publishing with a Service Principal credential.</description>
+</item>
+<item>
+<title>Nextcloud Node: Add a Create From Text operation</title>
+<link>https://github.com/n8n-io/n8n/pull/44813</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44813</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The Nextcloud node now supports a Create From Text operation, letting users write text directly to a new file in a chosen parent folder without needing a binary upload. Users can choose how to handle existing files with the same name: fail (default, no accidental overwrite), overwrite, or add a timestamped suffix to keep both files. The operation returns the new file's ID.</description>
+</item>
+<item>
+<title>Show Last used for connected MCP clients</title>
+<link>https://github.com/n8n-io/n8n/pull/43885</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43885</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>Settings &gt; MCP now shows a Last used time for connected clients, in both the clients list and the detail modal, including the admin All view. It displays a relative time (matching the API keys page) or &quot;Never&quot; if the client hasn't been used. Last used updates when a client calls the instance MCP server, a custom MCP server, or a workflow trigger using n8n User Auth, such as the MCP Server Trigger.</description>
+</item>
+<item>
+<title>Show last production execution times in the executions sidebar</title>
+<link>https://github.com/n8n-io/n8n/pull/42256</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42256</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>The executions sidebar now shows a clock icon next to the &quot;Executions&quot; heading. Hovering over it displays when the workflow last succeeded and last failed in production, based on stored statistics that survive execution pruning. If the workflow doesn't save all production executions, the tooltip notes that times may be newer than the visible list. The icon is hidden if no production execution has been recorded.</description>
+</item>
+<item>
+<title>Add optional node field placement lint rule</title>
+<link>https://github.com/n8n-io/n8n/pull/38692</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/38692</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.6</category>
+<description>Added a new ESLint rule for community node developers, non-required-fields-in-collection, which warns when optional top-level node fields aren't marked required or moved into a collection. This keeps node forms shorter and easier to scan, while exempting standard selectors, pagination controls, Settings-tab fields, and the Simplify toggle. Runs as a warning, not an error.</description>
+</item>
+<item>
+<title>Make QuickJS the default expression engine of the editor</title>
+<link>https://github.com/n8n-io/n8n/pull/46343</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/46343</guid>
+<pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.4.4</category>
+<description>The editor now evaluates expression previews using QuickJS, a WASM-based sandbox, instead of the legacy non-isolated evaluator, improving security and isolation when previewing expressions in the workflow editor. QuickJS is now the default for the editor; the previous legacy engine can still be selected via the N8N_EXPRESSION_ENGINE_FRONTEND environment variable if needed.</description>
+</item>
+<item>
+<title>Add Gateway credits upgrade action for trial request errors</title>
+<link>https://github.com/n8n-io/n8n/pull/45680</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/45680</guid>
+<pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.5</category>
+<description>When an AI node on a trial plan hits the Gateway credits per-request cost limit ($0.50), n8n now shows a clearer error with a specific title instead of a generic 403 message. Both the execution error toast and the node error panel include an Upgrade action that opens the upgrade dialog, where instance owners can upgrade and other users see a Contact admin option.</description>
+</item>
+<item>
+<title>Add a coachmark that points owners to the moved Cloud console</title>
+<link>https://github.com/n8n-io/n8n/pull/45312</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/45312</guid>
+<pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.5</category>
+<description>n8n Cloud instance owners who previously used the old sidebar now see a one-time coachmark near the account menu explaining that Cloud console moved there. It includes a short animation, a &quot;Show me&quot; option that opens the menu and highlights Cloud console, and a &quot;Got it&quot; option to dismiss. It appears once per user, is skipped for accounts created after the move, and respects reduced-motion settings.</description>
+</item>
+<item>
+<title>Explain why the Publish and Unpublish menu actions are disabled</title>
+<link>https://github.com/n8n-io/n8n/pull/45050</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/45050</guid>
+<pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.5</category>
+<description>The Publish and Unpublish menu items in the workflow header version menu now show a tooltip explaining why they're disabled, matching the existing Publish button behavior. Reasons covered include collaboration read-only states, missing permissions, unusable credentials, pending reviews, active or failed publishing, unsaved workflows, and no changes to publish. The tooltip appears to the left of the menu and only when there's something to explain.</description>
+</item>
+<item>
+<title>MySQL Node: Add database parameter to table operations</title>
+<link>https://github.com/n8n-io/n8n/pull/44678</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44678</guid>
+<pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.5</category>
+<description>The MySQL node now has an optional Database parameter on the Select, Insert, Update, Insert or Update, and Delete operations. When set, the node targets `database`.`table` and lists tables and columns from that database, letting a single credential read and write across multiple databases on the same server. Leaving it empty keeps existing workflows and queries unchanged.</description>
+</item>
+<item>
+<title>Kafka Node: Reach a Schema Registry behind an identity provider</title>
+<link>https://github.com/n8n-io/n8n/pull/44511</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44511</guid>
+<pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.5</category>
+<description>The Schema Registry credential used by the Kafka nodes now supports OAuth2 Client Credentials authentication, in addition to Basic Auth and None. Users can configure a token URL, client ID, client secret, scope, and client authentication method (header or body), enabling Kafka nodes to reach a Schema Registry protected by an enterprise identity provider, such as Confluent Platform 7.7+.</description>
+</item>
+<item>
+<title>Postgres Node: Add List Schemas and List Tables operations</title>
+<link>https://github.com/n8n-io/n8n/pull/43865</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43865</guid>
+<pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.5</category>
+<description>The Postgres node adds two new operations: List Schemas, which returns every schema the Schema picker offers, and List Tables, which returns the tables, views and foreign tables in a chosen schema, each tagged with its table_type. Both are read-only, run once per input item (tick Execute Once to run a single time), and let workflows and AI agents discover catalog contents without needing to run arbitrary SQL via Execute Query.</description>
+</item>
+<item>
+<title>Add the Custom Model Endpoint action node with Chat Completions</title>
+<link>https://github.com/n8n-io/n8n/pull/43084</link>
+<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43084</guid>
+<pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+<category>n8n 3.5</category>
+<description>Added a new Custom Model Endpoint action node that sends a single prompt to any OpenAI-compatible endpoint (gateway or proxy). It uses a dedicated credential for login method, headers, and model listing, so switching gateway vendors requires only a credential change. Supports separate Max Tokens and Max Completion Tokens fields, custom headers, extra body parameters, tool calls, and reports token usage. The existing OpenAI node's Base URL setting remains available for connecting to OpenAI-compatible endpoints.</description>
+</item>
 <item>
 <title>Show thinking and tool calls in one shared activity trace</title>
 <link>https://github.com/n8n-io/n8n/pull/45370</link>
@@ -118,294 +406,6 @@
 <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
 <category>n8n 3.4</category>
 <description>Mermaid diagrams in SKILL.md and reference files now render as images in the read-only skill viewer, for manually created, synced, and pinned skills. Diagrams match the editor theme, give Gantt charts extra room, and support horizontal scrolling for wide charts. A collapsible 'Diagram source' section keeps the original code accessible; invalid or failed diagrams fall back to showing code without an error. Edit mode remains unchanged, still showing raw Markdown.</description>
-</item>
-<item>
-<title>Show Assistant list tool results as tables on the Agents runtime</title>
-<link>https://github.com/n8n-io/n8n/pull/44569</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44569</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>In the Agents runtime, the Assistant's chat now displays results from list-based tools (workflows, executions, credentials, data tables, node search) as readable tables instead of raw JSON, matching the Assistant's previous runtime behavior. Each table includes a toggle to switch to the raw JSON view. Other agents continue to show tool outputs as JSON, and tool step input/output labels got a minor spacing update.</description>
-</item>
-<item>
-<title>Show images and files from tool results in the Agents chat</title>
-<link>https://github.com/n8n-io/n8n/pull/44557</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44557</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>Agent chat and session trace now render tool call results with images and files instead of raw base64 JSON. Text content shows as a code block, images display inline, and other files get a download button. Results with unrecognized content types still fall back to JSON display so no data is hidden. Applies to the new Assistant on Agents runtime.</description>
-</item>
-<item>
-<title>Show tool data as highlighted code blocks in the Assistant and Agents chats</title>
-<link>https://github.com/n8n-io/n8n/pull/44513</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44513</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>Tool inputs and outputs in the Agents chat and n8n Assistant now display as highlighted, copyable code blocks instead of plain or inconsistently colored text. JSON values are pretty-printed and syntax-highlighted, while plain text like shell output shows without false JSON coloring. Very large outputs show a shortened preview with a download button for the full content. This also applies to agent session traces, matching the formatting used in chat markdown code blocks.</description>
-</item>
-<item>
-<title>Add the Nodes tab to the instance policy page</title>
-<link>https://github.com/n8n-io/n8n/pull/44454</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44454</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>The instance policy page now includes a Nodes tab alongside Credential types. Admins can allow or restrict individual node types instance-wide, with changes applying immediately. Node types and their triggers are listed separately since they have distinct names. Generated AI tool variants (like a Slack-derived tool) are hidden and follow their base node's access rule, while standalone tool nodes still get their own row.</description>
-</item>
-<item>
-<title>HTTP Request Node: Add support for the WebDAV SEARCH method</title>
-<link>https://github.com/n8n-io/n8n/pull/44451</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44451</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>The HTTP Request node now supports the WebDAV SEARCH method (RFC 5323), joining PROPFIND, MKCOL, MOVE, COPY and REPORT under the 'Enable WebDAV Methods' option. This lets users send SEARCH requests with an XML body to WebDAV servers, such as Nextcloud, enabling search-related integrations that previously were not possible via this node.</description>
-</item>
-<item>
-<title>TimescaleDB Node: Return a timestamp without time zone as the server sent it</title>
-<link>https://github.com/n8n-io/n8n/pull/44450</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44450</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>The TimescaleDB node adds version 1.3, which reads a timestamp without time zone column exactly as the server sent it, including microsecond precision, instead of reinterpreting it in the n8n host's local time zone and truncating to milliseconds. Existing nodes on versions 1.1 and 1.2 are unaffected and keep their current behavior. CrateDB and QuestDB nodes are unchanged, since their timestamps are genuinely UTC on the wire.</description>
-</item>
-<item>
-<title>GitHub Node: Return workflow run details on dispatch</title>
-<link>https://github.com/n8n-io/n8n/pull/44429</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44429</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>The GitHub node's Workflow Dispatch operation now has a new 'Return Run Details' option. When enabled on GitHub.com, the node returns the workflow run ID, API URL, and GitHub URL directly in the response, without needing to poll for them. The option is off by default and should be left off when using GitHub Enterprise Server.</description>
-</item>
-<item>
-<title>Add search to the Agent header switcher</title>
-<link>https://github.com/n8n-io/n8n/pull/44366</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44366</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>The Agent switcher dropdown in the header now supports search, making it easier to quickly find and switch to a specific agent when a project has many agents. Typing in the search box filters the list by agent name, while the option to create a new agent remains available even if no matches are found.</description>
-</item>
-<item>
-<title>Postgres Node: Add COPY option for bulk insert</title>
-<link>https://github.com/n8n-io/n8n/pull/44344</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44344</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>The Postgres node's Insert operation now has a &quot;Load Rows With COPY&quot; option, which loads large batches of rows much faster using PostgreSQL's COPY command instead of individual INSERT statements. All rows are inserted or none. With this option enabled, Query Batching, Output Columns, and Skip on Conflict settings are hidden since they don't apply, and the node outputs a single summary item with the total row count instead of one item per row.</description>
-</item>
-<item>
-<title>Show source attribution for recommended skills</title>
-<link>https://github.com/n8n-io/n8n/pull/44334</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44334</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>Recommended skill cards in Settings → Skills and the agent skill picker now show a &quot;Based on&quot; link crediting the upstream GitHub project for the humanizer, cold-email, and research skills, visible before you select a skill. Links open in a new tab and don't trigger skill selection or preview. Card layouts were widened so the attribution fits cleanly on desktop and wraps on narrow screens.</description>
-</item>
-<item>
-<title>Show restricted credentials in the credentials list</title>
-<link>https://github.com/n8n-io/n8n/pull/44192</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44192</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>The credentials list now flags credentials that workflows cannot actually use. If an admin policy blocks a credential's type, or blocks every node (including HTTP Request) that could use it, the credential's card appears dimmed with a Restricted badge. Clicking the badge opens the existing restriction popover with scope details and a contact-admin action. A new &quot;Can't be used&quot; filter, reflected in the URL and persisted on reload, lets users isolate these restricted credentials. Requires an enterprise license with type availability policies enabled.</description>
-</item>
-<item>
-<title>Show the dependency pill in the credential modal</title>
-<link>https://github.com/n8n-io/n8n/pull/43846</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43846</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>The credential edit modal now shows a dependency pill in its header, indicating how many workflows and agents use the credential. Clicking it opens a list of those dependents, matching the behavior already available on the Credentials page cards. The pill only appears for saved credentials with at least one dependent, and the dropdown now correctly opens above the dialog instead of behind it. Dependency counts are also kept more accurate after the last dependent is removed.</description>
-</item>
-<item>
-<title>Custom Endpoint Chat Model Node: Call the Responses API</title>
-<link>https://github.com/n8n-io/n8n/pull/43797</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43797</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>The Custom Endpoint Chat Model node now supports an API Format option, letting you choose Chat Completions or Responses when calling a gateway. Selecting Responses exposes relevant options such as max output tokens, reasoning summary, store response, and truncation, while hiding Chat Completions-only fields, enabling AI Agent workflows to run over gateways that implement the Responses API.</description>
-</item>
-<item>
-<title>Postgres Node: Add Start After paging to Select</title>
-<link>https://github.com/n8n-io/n8n/pull/43679</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43679</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>The Postgres node's Select operation now supports a Start After field (Column and Value) for paging through a table one page at a time, using a unique, non-null column as a bookmark instead of manual Limit/Sort workarounds. Before each page, n8n checks the column's type and uniqueness and errors clearly if paging could skip or repeat rows. Timestamp columns aren't supported. Available from node version 2.7 onward.</description>
-</item>
-<item>
-<title>MySQL Node: Add Start After keyset paging to Select</title>
-<link>https://github.com/n8n-io/n8n/pull/43640</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43640</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>The MySQL node's Select operation now supports keyset pagination via a new Start After field, matching the Postgres node. When Return All is off, you can set a Column and Value to fetch the next page of rows after a given value, enabling efficient page-by-page reading of large tables. The column must be a primary key or have a unique index, be NOT NULL, and be an integer, DECIMAL, or text type; the node validates these rules and errors clearly if unmet.</description>
-</item>
-<item>
-<title>Add N8nAttachment to AIA and Agents</title>
-<link>https://github.com/n8n-io/n8n/pull/43184</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43184</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>Chat attachments in the Assistant and Agents now share a unified display and interaction model. Attachments show consistent previews for images, videos, and files, support keyboard navigation and removal (arrow keys, Backspace, Escape), meet accessibility hit-target guidelines, and include a removal animation. Long file names scroll via a marquee with a tooltip showing the full name. Sending a message is blocked while an attachment removal is in progress to avoid inconsistent content.</description>
-</item>
-<item>
-<title>Custom Endpoint Chat Model Node: Add the sub-node for the AI Agent</title>
-<link>https://github.com/n8n-io/n8n/pull/42743</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42743</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>Added a new Custom Endpoint Chat Model sub-node for the AI Agent, letting workflows talk to any OpenAI-compatible endpoint (e.g. an AI gateway or proxy) via a Custom Model Endpoint credential. Authentication, headers, and model listing are routed through the credential rather than hard-coded, headers support expressions, and optional n8n context headers (workflow/execution IDs) help gateways attribute cost. Existing OpenAI credentials still work.</description>
-</item>
-<item>
-<title>Add a generic resizable sidebar</title>
-<link>https://github.com/n8n-io/n8n/pull/42517</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42517</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>Added a new resizable sidebar component to n8n's design system, usable in pages or dialogs, supporting controlled or uncontrolled width, saved/restored width via local storage, custom scroll area with header/footer slots. Also fixed several listbox issues: row menus no longer close unexpectedly on hover, Tab navigation between items now moves focus more predictably, and long row labels now truncate with an ellipsis.</description>
-</item>
-<item>
-<title>Support accessible explanations for disabled buttons</title>
-<link>https://github.com/n8n-io/n8n/pull/41763</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/41763</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>Disabled buttons across the editor (credentials, permissions, workflow execution and publishing, Agents, chat, data tables, settings, OAuth consent, setup) now stay keyboard-focusable and can show accessible tooltip or text explanations for why an action is unavailable, while still blocking click, Enter, and Space activation. This improves accessibility for keyboard and screen-reader users encountering disabled controls.</description>
-</item>
-<item>
-<title>Telegram Node: Add protect_content parameter to all message operations</title>
-<link>https://github.com/n8n-io/n8n/pull/34593</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/34593</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>The Telegram node now exposes a &quot;Protect Content&quot; toggle under Additional Fields for all standard message operations (text, photos, documents, audio, video, animation, stickers), not just sendRichMessage. Enabling it prevents recipients from forwarding or saving the sent content, matching the Telegram Bot API's protect_content parameter.</description>
-</item>
-<item>
-<title>Mindee Node: Add support for Mindee API v2 and deprecate legacy API</title>
-<link>https://github.com/n8n-io/n8n/pull/18986</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/18986</guid>
-<pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.4</category>
-<description>The Mindee node now supports Mindee's new V2 API, adding a new API key credential, model selection, document enqueue and polling operations, and v2-exclusive options (RAG, polygon, confidence, raw text). Results are returned as raw JSON instead of sanitized data. The previous Receipts/Invoice API versions are deprecated in favor of V2, as Mindee plans to retire the legacy API by end of 2025.</description>
-</item>
-<item>
-<title>Explain the last run state of workflows in the migration report</title>
-<link>https://github.com/n8n-io/n8n/pull/44281</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/44281</guid>
-<pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 2.49.1</category>
-<description>The migration report's workflow detail list now explains the meaning of highlighted last-run states. Workflows with no runs in over 90 days show a tooltip noting they may no longer be in use, while workflows that have never run are now marked in orange with a tooltip explaining they've never run. Workflows run within the last 90 days remain unchanged, shown in grey with no tooltip.</description>
-</item>
-<item>
-<title>Show restricted template nodes on the template page and in the setup panel</title>
-<link>https://github.com/n8n-io/n8n/pull/43739</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43739</guid>
-<pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.3</category>
-<description>Templates now surface restricted node types instead of failing silently on save. The template detail page shows a callout listing restricted nodes with a link to admin settings, and greys out their icons. After clicking Try template, the setup panel shows a card for each restricted node with a Restricted badge, reason, contact-admin button, and a Replace node option that opens the node replacement picker.</description>
-</item>
-<item>
-<title>Add brand spinner for loading states</title>
-<link>https://github.com/n8n-io/n8n/pull/43468</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43468</guid>
-<pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.3</category>
-<description>Added a new brand-styled spinner to n8n's design system, using the logo mark as an animation for full-page loading states, replacing the old ring spinner. The animation automatically stops for users with reduced-motion preferences enabled. This loader now appears across the editor, including workflow loading, execution previews, the AI agent builder, and dataset loading modals, giving a more consistent branded loading experience.</description>
-</item>
-<item>
-<title>Cleans up nudge assistant on workflow error experiment logic and rolls out feature to all instances</title>
-<link>https://github.com/n8n-io/n8n/pull/43435</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43435</guid>
-<pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.3</category>
-<description>When a workflow execution fails, n8n now shows a &quot;Fix with n8n Assistant&quot; nudge on the error toast for all n8n Assistant-ready instances, no longer limited to an experiment cohort or cloud-only deployments. The nudge also received a visual fix for its animated outline so it displays correctly across different button border radiuses.</description>
-</item>
-<item>
-<title>Add archive and restore for agents</title>
-<link>https://github.com/n8n-io/n8n/pull/43394</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43394</guid>
-<pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.3</category>
-<description>Agents can now be archived instead of permanently deleted. The agent list offers a 'Show archived agents' filter with an Archived label, and card/builder menus now show Archive (with confirmation for published agents) or Unarchive and Delete for archived agents. Archived agents open read-only in the builder with an Archived badge, hidden publish button, and hidden setup tasks; archived sub-agents also display an Archived badge where referenced.</description>
-</item>
-<item>
-<title>Clarify agent budget coverage with a dismissible caption</title>
-<link>https://github.com/n8n-io/n8n/pull/43385</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43385</guid>
-<pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.3</category>
-<description>The Agent Builder's usage-and-limits panel now includes a dismissible caption clarifying that both the monthly and per-session budget caps cover estimated AI model costs, including memory, but exclude n8n Assistant usage. This helps builders understand exactly what their spending limits measure when configuring agent budgets. Dismissing the caption hides it for the current session, but it reappears in new tabs or sessions.</description>
-</item>
-<item>
-<title>Let users edit and save skills in the Assistant artifact panel</title>
-<link>https://github.com/n8n-io/n8n/pull/43314</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43314</guid>
-<pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.3</category>
-<description>You can now edit and save skills directly from the Assistant artifact panel, without opening the Skills page. The inline editor supports editing name, description, instructions, and references, with a Save button that activates only on changes. Users without edit access see a read-only view. Drafts persist when switching artifacts, tab names update after saving, and a fix ensures repeated saves with reordered references no longer fail unexpectedly.</description>
-</item>
-<item>
-<title>Add Upload folder and Upload SKILL.md to the Create skills menu</title>
-<link>https://github.com/n8n-io/n8n/pull/43171</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43171</guid>
-<pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.3</category>
-<description>The Create skills menu in Settings &gt; Context &gt; Skills is now available to everyone who can create skills, not just those with Skill Sync enabled. It now offers Upload folder, Upload SKILL.md, and Create manually, letting users pick a creation method upfront instead of choosing inside the modal. Uploads open the create form pre-filled; unreadable files show a clear error. Connect to GitHub still requires Skill Sync.</description>
-</item>
-<item>
-<title>Move the user's links into an account menu at the bottom of the sidebar</title>
-<link>https://github.com/n8n-io/n8n/pull/42642</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42642</guid>
-<pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.3</category>
-<description>The sidebar's bottom section has been redesigned: Help and Settings dropdowns are replaced with a simple Instance settings link and a single account menu accessed via your avatar/name. The account menu groups Cloud console (for cloud owners), Personal settings, What's new, Help links, About n8n, and Sign out. The unread-updates indicator now appears on the avatar, and the About n8n dialog has been visually refreshed with clearer version, license, and debug info sections.</description>
-</item>
-<item>
-<title>Add a shared settings enable row</title>
-<link>https://github.com/n8n-io/n8n/pull/42471</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42471</guid>
-<pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.3</category>
-<description>Settings pages that let you enable or disable a feature now share a consistent look and behavior. Agents, Chat, Assistant, Workflow Reviews, OpenTelemetry, and External Secrets use a unified enable row with matching switch sizing. Turning a feature off now consistently hides its related settings sections (e.g. sandbox, collector/tracing, model, MCP, permissions) instead of varying by page, giving a cleaner, more predictable settings experience.</description>
-</item>
-<item>
-<title>MCP Client Tool Node: Accept generic OAuth2 API credentials</title>
-<link>https://github.com/n8n-io/n8n/pull/37371</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/37371</guid>
-<pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.3</category>
-<description>The MCP Client and MCP Client Tool nodes now support the generic OAuth2 API credential as an authentication option, alongside the existing MCP OAuth2 credential. This lets you reuse the same OAuth2 credential for both the HTTP Request node and an MCP server, useful for providers that only allow one active token per OAuth app. Note this credential has no Resource URL (RFC 8707) field; servers requiring one still need MCP OAuth2. Also fixes initial token acquisition for client-credentials OAuth2 credentials that had no token yet.</description>
-</item>
-<item>
-<title>GitHub Node: Add Secret resource</title>
-<link>https://github.com/n8n-io/n8n/pull/25441</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/25441</guid>
-<pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.3</category>
-<description>The GitHub node now supports a Secret resource with a Create or Update operation, letting you set GitHub Actions repository secrets directly from n8n. The node fetches the repository's public key, encrypts the secret value client-side using libsodium sealed box encryption, and stores it via the GitHub API, with secret name validation and a password-masked value field.</description>
-</item>
-<item>
-<title>Show Gateway credits promotions from the Gateway config</title>
-<link>https://github.com/n8n-io/n8n/pull/43661</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43661</guid>
-<pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 2.47.6</category>
-<description>n8n can now show Gateway credits promotions for built-in nodes, not just community nodes. Promotions are read directly from the Gateway config, letting n8n display offer callouts (e.g. for Google Gemini) in the node creator, the NDV, and the credential modal without needing a release or Strapi record. Gateway-defined promotions take precedence over community node promotions when both match, with date-based validity checks applied on each lookup.</description>
-</item>
-<item>
-<title>Paddle Node: Rename node to Paddle Classic</title>
-<link>https://github.com/n8n-io/n8n/pull/43042</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/43042</guid>
-<pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.2</category>
-<description>The Paddle node has been renamed to &quot;Paddle Classic&quot; and its credential to &quot;Paddle Classic API&quot; to clarify that it only supports the Paddle Classic platform, not Paddle Billing. Both the node and credential now show a notice directing Paddle Billing users to the dedicated Paddle Billing node. Existing workflows, credentials, and node names are unaffected; only newly added nodes get the updated default name.</description>
-</item>
-<item>
-<title>App bindings UI</title>
-<link>https://github.com/n8n-io/n8n/pull/42986</link>
-<guid isPermaLink="true">https://github.com/n8n-io/n8n/pull/42986</guid>
-<pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
-<category>n8n 3.2</category>
-<description>You can now configure App bindings directly from the Configuration tab of an App. Add connections to workflows, data tables, and agents in the project, set permissions, and manage them from a new Connections section. The n8n Assistant can also propose and set up these bindings when building an app for you. This feature is currently in internal testing.</description>
 </item>
 </channel>
 </rss>

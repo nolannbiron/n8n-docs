@@ -31,6 +31,8 @@ tags:
 
 An agent is an autonomous assistant you build in n8n. Each agent has a language model, instructions, and capabilities you configure, like tools, skills, and access to your knowledge base. Agents live alongside your workflows as first-class artifacts in your project. Use an agent when work is too open-ended for a fixed workflow, and you need an assistant that can reason about requests, pick the right tools, and adapt to responses.
 
+If it's your first time building an agent, try the [Build your first agent](https://app.gitbook.com/s/CxSeOtVxqqhfxMSac0AV/build-your-first-agent) quickstart.
+
 {% hint style="info" %}
 **Feature availability**
 
@@ -106,12 +108,14 @@ Configure these parts of an agent in the Agent Builder:
 | **Model**          | The language model that reasons and generates responses. Choose a provider and model when you set up the agent. |
 | **Instructions**   | The system prompt that describes the agent's role, tone, and constraints.                                       |
 | **Tools**          | Actions the agent can take: workflows, custom code, built-in n8n integrations, and [MCP servers](../integrate-ai/mcp-servers.md).                 |
+| **Guardrails**     | Checks on what the agent receives, sends, and passes to tools, with spend limits. See [Guardrails and approvals](guardrails-and-approvals.md). |
 | **Web search**     | Lets the agent search the web for current information, using the model's native search tool or a fallback service. |
 | **Skills**         | Reusable instructions, with optional reference files, for a specific task.                                      |
 | **Channels**       | Places people can reach the agent, like Slack, Telegram, or Linear.                                             |
 | **Schedules**      | Tasks the agent runs on a recurring basis once published.                                                       |
 | **Sub-agents**     | Other published agents this agent can delegate work to.                                                         |
 | **Knowledge base** | Files the agent can search and read for context (n8n Cloud, or self-hosted in Preview with a configured sandbox). |
+| **Collections**    | Sets of files that several agents in the same project can search and read. |
 | **Memory**         | Session memory keeps the current conversation. Episodic memory recalls context from earlier sessions.           |
 
 Model, Instructions, Tools, Skills, Knowledge, Memory, and Sub-agents are configured while building the agent. Channels and Schedules take effect once you publish.
@@ -190,6 +194,8 @@ On self-hosted, knowledge bases are in Preview and may change in future releases
 
 Once you upload a file, the agent can search your knowledge base to answer questions and pull in context.
 
+To use the same files in more than one agent, put them in a collection and add the collection to each agent. See [Collections](../agentic-context-management/collections.md).
+
 #### Configure memory
 
 Session memory keeps the context of the current conversation. It's on by default and needs no setup.
@@ -260,6 +266,8 @@ n8n stores each conversation as a session. Review sessions in the **Sessions** t
 
 For sensitive tools, the agent pauses and asks for approval before running the tool. In the chat, select **Approve** to let the tool run, or **Reject** to cancel it. The agent continues from where it left off with your decision.
 
+You can also attach agent-wide rules, spend budgets, and channel or workflow approvals. See [Guardrails and approvals](guardrails-and-approvals.md).
+
 ### Reach agents from other places
 
 Connect a channel to let people reach the agent outside the Agent Builder chat.
@@ -271,6 +279,7 @@ Available channels:
 * **Linear**
 * **Microsoft Teams**: see [Connect an agent to Microsoft Teams](microsoft-teams/README.md)
 * **WhatsApp**: see [Connect an agent to WhatsApp](whatsapp/README.md)
+* **API**: see [Connect an agent to your app with the API channel](api/README.md)
 
 Open the **Channels** section on the agent and follow the setup for the channel you want. Each channel has its own connection and permission model.
 
@@ -367,6 +376,7 @@ Agents share the same execution quota as workflows. Executions from your agents 
 
 * [Build](../README.md)
 * [Understand workflows](../understand-workflows/README.md)
+* [Build apps](../build-apps/README.md)
 * [Ways of building workflows](../ways-of-building-workflows/README.md)
 * [Manage workflows](../manage-workflows/README.md)
 * [Flow logic](../flow-logic/README.md)

@@ -56,6 +56,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 | `sortBy`            | `string`   | No       | `"updatedAt:desc"` | Sort order for results. One of: `"updatedAt:desc"`, `"updatedAt:asc"`, `"createdAt:desc"`, `"createdAt:asc"`, `"name:asc"`, `"name:desc"`                              |
 | `folderId`          | `string`   | No       |                    | Filter by folder. Pass `"0"` to match only workflows that sit at the project root rather than in a folder.                                                             |
 | `includeSubfolders` | `boolean`  | No       | `true`             | Whether a `folderId` search also covers that folder's subfolders. Set to `false` to match only workflows directly inside the folder. Ignored when `folderId` is `"0"`. |
+| `availableInMCP`    | `boolean`  | No       |                    | Filter by MCP access. Pass `true` to return only workflows that MCP tools can read, execute, or change. Pass `false` to return only workflows without MCP access, including workflows where you haven't enabled MCP access. Omit it to return both. `availableInMCP` is available from n8n 3.7.0. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -69,7 +70,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 | `data[].createdAt`      | `string \| null`  | ISO timestamp when the workflow was created                               |
 | `data[].updatedAt`      | `string \| null`  | ISO timestamp when the workflow was last saved                            |
 | `data[].triggerCount`   | `number \| null`  | The number of triggers associated with the workflow                       |
-| `data[].availableInMCP` | `boolean`         | Whether the workflow is visible to MCP tools                              |
+| `data[].availableInMCP` | `boolean`         | Whether MCP tools can read, execute, or change the workflow. When `false`, other MCP tools refuse the workflow until you enable MCP access for it in n8n. |
 | `data[].parentFolderId` | `string \| null`  | The ID of the folder holding the workflow, or null if at the project root |
 | `data[].tags`           | `array`           | Tags assigned to the workflow, each with `id` and `name`                  |
 | `count`                 | `integer`         | Total number of workflows that match the filters                          |
@@ -82,6 +83,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 * Results no longer include `scopes` or `canExecute` from n8n 2.35.0. Use `get_workflow_details` to check permissions for a single workflow.
 * Filtering by `folderId`, and the `parentFolderId` field in results, are available from n8n 2.37.0. Use `search_folders` to resolve a folder name to an ID, or pass the `parentFolderId` of a workflow you already found to list its siblings.
 * **IMPORTANT**: This tool can list all workflows a user has access to, regardless of their `Available in MCP` setting.
+* Other MCP tools refuse a workflow with `availableInMCP: false` until you enable MCP access for it in n8n. Pass `availableInMCP: true` to list only workflows that MCP tools can use. Filtering by `availableInMCP` is available from n8n 3.7.0.
 
 ### get\_workflow\_details <a href="#getworkflowdetails" id="getworkflowdetails"></a>
 
@@ -233,7 +235,13 @@ Test a workflow using pin data to bypass external services. Trigger nodes, nodes
 | ------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `executionId` | `string \| null` | The test execution ID                                                                                                                       |
 | `status`      | `string`         | The status of the test execution. One of: `"success"`, `"error"`, `"running"`, `"waiting"`, `"canceled"`, `"crashed"`, `"new"`, `"unknown"` |
-| `error`       | `string`         | Error message if the execution failed                                                                                                       |
+| `error`       | `string`         | Error message if the execution failed. From n8n 3.7.0, n8n replaces secrets in the message with `[REDACTED]`, then cuts the message after `500` characters and adds `...`. |
+| `nodeResults` | `array`          | The nodes that ran, in execution order. Absent when you can't read executions of this workflow, or when n8n doesn't save manual executions. `nodeResults` is available from n8n 3.7.0. |
+| `nodeResults[].nodeName` | `string` | The name of the node. `nodeResults[].nodeName` is available from n8n 3.7.0. |
+| `nodeResults[].status` | `string` | The execution status of the node's last run. One of: `"success"`, `"error"`, `"running"`, `"waiting"`, `"canceled"`, `"crashed"`, `"new"`, `"unknown"`. `nodeResults[].status` is available from n8n 3.7.0. |
+| `nodeResults[].itemCounts` | `integer[]` | The number of output items on each main output of the node, in output order. If the node runs more than once, for example in a loop, n8n adds the counts of all runs together. `nodeResults[].itemCounts` is available from n8n 3.7.0. |
+| `nodeResults[].error` | `string` | Error message if the node's last run failed. n8n replaces secrets with `[REDACTED]`, then cuts the message after `500` characters and adds `...`. `nodeResults[].error` is available from n8n 3.7.0. |
+| `truncated`   | `boolean`        | `true` when more than `50` nodes ran. `nodeResults` then leaves out the earliest nodes. `truncated` is available from n8n 3.7.0. |
 
 #### Notes <a href="#notes" id="notes"></a>
 
@@ -241,6 +249,8 @@ Test a workflow using pin data to bypass external services. Trigger nodes, nodes
 * This tool executes workflows synchronously (waits for execution to finish).
 * Has an enforced MCP execution timeout, five minutes by default. Use `timeout` to raise it, up to 60 minutes.
 * From n8n 2.47.0, if execution data redaction applies to you, `error` holds the redacted error instead of the original message. If n8n can't load or redact the execution, `error` holds `Error details hidden because the execution data redaction check failed`.
+* From n8n 3.7.0, the result lists each node that ran, with its status, the item count of each output, and its error message. `nodeResults` holds up to `50` nodes and contains no item data.
+* `nodeResults` appears only when you can read executions of the workflow. You need the `execution:read` permission on the workflow. If you connect with OAuth, your grant must also include the `execution:read` scope, which `get_workflow_execution` uses too.
 
 ***
 
@@ -978,13 +988,13 @@ The response holds per-user data and n8n serves it uncached. Two users who read 
 `get_workflow_sdk_reference` is available from n8n 2.12.0.
 {% endhint %}
 
-Get the n8n Workflow SDK reference documentation including patterns, expression syntax, functions, rules, import syntax, guidelines, and design guidance. For an introduction to the SDK and a worked example, refer to [Workflow SDK](../workflow-sdk/).
+Get the n8n Workflow SDK reference documentation. It covers `workflow()`, `trigger()` and `node()`, `.add()` and `.to()`, `expr()`, credential patterns, and the rules that workflow code must follow. For an introduction to the SDK and a worked example, refer to [Workflow SDK](../workflow-sdk/README.md).
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
 | Name      | Type     | Required | Default | Description                                                                                                                                                                                                        |
 | --------- | -------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `section` | `string` | No       | `"all"` | Documentation section to retrieve. One of: `"patterns"`, `"patterns_detailed"`, `"expressions"`, `"functions"`, `"rules"`, `"import"`, `"guidelines"`, `"design"`, `"groups"` (available from n8n 2.41.0), `"all"` |
+| `section` | `string` | No       | `"all"` | Documentation section to retrieve. One of: `"nodes"`, `"wiring"`, `"parameters"`, `"expressions"`, `"ai"`, `"language"`, `"rules"`, `"groups"` (available from n8n 2.41.0), `"all"`. The earlier values `"patterns"`, `"patterns_detailed"`, `"functions"`, `"import"`, `"guidelines"`, and `"design"` still work. `"nodes"`, `"wiring"`, `"parameters"`, `"ai"`, and `"language"` are available from n8n 3.7.0. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -994,9 +1004,8 @@ Get the n8n Workflow SDK reference documentation including patterns, expression 
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* Should be called first before building any workflows.
+* Call it once, without `section`, before you write workflow code.
 * Omit `section`, or set it to `"all"`, to retrieve the full reference.
-* Use `"patterns_detailed"` for expanded workflow pattern examples.
 * Use `"groups"` for the rules that node groups must follow. The full reference also covers them.
 * Renamed from `get_sdk_reference` in n8n 2.34.0.
 
@@ -1166,7 +1175,7 @@ Resolve the real values behind a node's resource locator or load-options dropdow
 `validate_workflow` is available from n8n 2.12.0.
 {% endhint %}
 
-Validate n8n Workflow SDK code. Parses the code into a workflow and checks for errors. Always validate before creating or updating a workflow.
+Check n8n Workflow SDK code without saving it. Parses the code into a workflow and checks for errors.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
@@ -1190,7 +1199,7 @@ Validate n8n Workflow SDK code. Parses the code into a workflow and checks for e
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* Must be called before `create_workflow_from_code` or `update_workflow`.
+* This tool reports a node group that breaks the node group rules as an error. `create_workflow_from_code` drops the group instead and lists it in `skippedGroups`.
 * Warnings may be present even when the code is valid.
 * From n8n 2.41.0, if the code defines node groups, the tool checks them against the node group rules. A violation sets `valid` to `false`. The `errors` array then holds the same message that the save path returns when it rejects the group.
 * If `valid` is `false` and `hint` is present, follow the hint before retrying.
@@ -1205,7 +1214,7 @@ Validate n8n Workflow SDK code. Parses the code into a workflow and checks for e
 `validate_node_config` is available from n8n 2.25.1.
 {% endhint %}
 
-Validate one or more node configurations independently against their generated node schemas. Useful while composing nodes, before assembling workflow code or calling `update_workflow`.
+Check one or more node configurations independently against their generated node schemas. Use it as an optional check before `update_workflow`, or when you're unsure which of several parameter shapes is right.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
@@ -1250,13 +1259,13 @@ Validate one or more node configurations independently against their generated n
 `create_workflow_from_code` is available from n8n 2.12.0.
 {% endhint %}
 
-Create a workflow in n8n from validated SDK code. Parses the code into a workflow and saves it.
+Create a workflow in n8n from n8n Workflow SDK code. Validates and parses the code into a workflow, then saves it.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
 | Name          | Type       | Required | Description                                                                                                                             |
 | ------------- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `code`        | `string`   | Yes      | Full TypeScript/JavaScript workflow code using the n8n Workflow SDK. Must be validated first with `validate_workflow`.                  |
+| `code`        | `string`   | Yes      | Full workflow code using the n8n Workflow SDK.                                                                                          |
 | `skillsUsed`  | `string[]` | No       | Names of n8n skills used by the MCP client to produce this workflow. Values are normalized server-side.                                 |
 | `name`        | `string`   | No       | Optional workflow name (max 128 chars). If not provided, uses the name from the code.                                                   |
 | `description` | `string`   | No       | Workflow description. Text longer than 255 characters is shortened to 255 before saving.                                                |
@@ -1294,6 +1303,7 @@ Create a workflow in n8n from validated SDK code. Parses the code into a workflo
 
 #### Notes <a href="#notes" id="notes"></a>
 
+* If the code fails to parse, read the error, fix the code, and call the tool again. If the response has `warnings`, repair them with `update_workflow`.
 * Automatically assigns available credentials to nodes.
 * HTTP Request nodes are skipped during credential auto-assignment and must be configured manually.
 * Sets `availableInMCP` flag to true on the created workflow.
@@ -2617,7 +2627,9 @@ A skill has these limits:
 
 Two fields depend on feature flags. `availableToAssistant` appears only when skills in n8n Assistant are on (`130_attach_skills_to_assistant`). `availableToMCP` appears only when the MCP skills extension is on (`128_mcp_skills_extension`). With the extension on, the n8n MCP server also offers the skills marked `availableToMCP` through the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`skills/list` and `skills/get`). Only MCP clients that support the extension use it. From n8n 2.51.0, the extension serves a binary skill file as `application/octet-stream`, a Markdown file (`.md` or `.markdown`) as `text/markdown`, and any other text file as `text/plain`. Earlier versions serve every file as `text/markdown`.
 
-The three skill source tools appear only when importing skills from GitHub is on for the current user (`136_skill_sync`).
+The three skill source tools appear only when the **Skill Sync** setting is on for the instance. Instance owners and admins [turn Skill Sync on or off](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills#turn-skill-sync-on-or-off) in **Instance settings** > **Context** > **Skills**. While Skill Sync is off, the n8n instance MCP doesn't expose these tools to clients, and the OAuth consent screen doesn't list them.
+
+From n8n 3.7.0, the tools don't depend on the `136_skill_sync` feature flag. In earlier versions, the `136_skill_sync` flag must also be on for the current user. The consent screen in those versions checks only the instance setting, so it can list these tools for a user who doesn't get them.
 
 ### search\_n8n\_skills
 

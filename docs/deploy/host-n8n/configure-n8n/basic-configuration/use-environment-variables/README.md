@@ -47,6 +47,7 @@ You can provide a [configuration file](../) for n8n. You can also append `_FILE`
 ## In this section
 
 * [Ask n8n AI](ai-assistant.md): variables for n8n's built-in AI help assistant.
+* [Apps](apps.md): variables for the apps domain, rate limits, builds, and storage.
 * [Binary data](binary-data.md): variables for storing and handling binary data.
 * [Credentials](credentials.md): variables for credential overwrites and encryption.
 * [Database](database.md): variables for database connection and configuration.
@@ -60,6 +61,7 @@ You can provide a [configuration file](../) for n8n. You can also append `_FILE`
 * [Insights](insights.md): variables for the Insights usage tracking feature.
 * [Logs](logs.md): variables for logging level, format, and destinations.
 * [License](license.md): variables for activating and managing your n8n license.
+* [n8n Assistant](n8n-assistant.md): variables for the model, sandbox, and web search of n8n Assistant.
 * [Nodes](nodes.md): variables for excluding or including specific nodes.
 * [OpenTelemetry](opentelemetry.md): variables for exporting execution traces.
 * [Queue mode](queue-mode.md): variables for running n8n across multiple worker processes.
