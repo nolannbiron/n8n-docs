@@ -149,7 +149,7 @@ Web search is optional. See [Enable web search](../../set-up-n8n-assistant.md#en
 `N8N_INSTANCE_AI_PERMISSIONS` and `N8N_INSTANCE_AI_MCP_ACCESS_ENABLED` are available from n8n 3.7.0.
 {% endhint %}
 
-These variables set the approval mode of n8n Assistant actions and whether users can connect n8n Assistant to servers from the [MCP registry](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/mcp-servers). For how approvals look to users, see [Review AI-generated changes](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant#review-ai-generated-changes).
+These variables set the approval mode of n8n Assistant actions and whether users can connect n8n Assistant to servers from the [MCP registry](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/integrate-ai/mcp-servers). For how approvals look to users, see [Review AI-generated changes](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/ways-of-building-workflows/n8n-assistant#review-ai-generated-changes).
 
 | Variable | Type | Default | Description |
 | :------- | :--- | :------ | :---------- |
@@ -167,7 +167,7 @@ Each mode matches an option under **Permissions** in **Instance settings > Assis
 
 | Mode | Option in the settings | Result |
 | :--- | :--------------------- | :----- |
-| `require_approval` | **Ask first** | n8n Assistant asks for approval before it runs the action. The user approves it, or n8n Assistant approves a routine action itself when the user chooses the **Approve for me** [approval mode](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant#choose-an-approval-mode-for-n8n-assistant). |
+| `require_approval` | **Ask first** | n8n Assistant asks for approval before it runs the action. The user approves it, or n8n Assistant approves a routine action itself when the user chooses the **Approve for me** [approval mode](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/ways-of-building-workflows/n8n-assistant#choose-an-approval-mode-for-n8n-assistant). |
 | `always_allow` | **Allow** | n8n Assistant runs the action without asking. |
 | `blocked` | **Block** | n8n Assistant can't run the action. |
 
@@ -221,7 +221,7 @@ For what these features do and how to turn them on, see [Enable instance context
 | `N8N_ACTIVITY_LOG_RETENTION_DAYS` | Number | `0` | Days to keep activity entries. Set to `0` to turn off age-based pruning. |
 | `N8N_ACTIVITY_LOG_MAX_ENTRIES` | Number | `1000` | Maximum number of activity entries across all projects. Set to `0` to turn off count-based pruning. |
 | `N8N_INSTANCE_AI_NODE_USAGE_ENABLED` | Boolean | `false` | Set to `true` to turn node type counting on, whatever the feature flag returns. `false` doesn't turn it off. It hands the decision back to the feature flag. |
-| `N8N_INSTANCE_AI_WORKFLOW_SUGGESTIONS_ENABLED` | Boolean | `true` | Whether workflow suggestions, self-healing investigations, and result review are on. Defaults to `true` from n8n 3.5.0 (`false` in earlier versions). Set to `false` to turn them off. See [Self-healing workflows](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/self-healing-workflows). |
+| `N8N_INSTANCE_AI_WORKFLOW_SUGGESTIONS_ENABLED` | Boolean | `true` | Whether workflow suggestions, self-healing investigations, and result review are on. Defaults to `true` from n8n 3.5.0 (`false` in earlier versions). Set to `false` to turn them off. See [Self-healing workflows](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/manage-workflows/self-healing-workflows). |
 
 ## Related resources
 

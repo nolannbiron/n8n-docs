@@ -67,7 +67,7 @@ To connect an agent to Teams:
 2. Select **Sign in with Microsoft** with your work or school account and follow the steps. The Azure Bot is created in an Azure subscription you choose, so there's nothing to configure in Azure by hand. A Microsoft administrator needs to approve n8n once.
 
 {% hint style="info" %}
-If you don't see the sign-in option, for example on a self-hosted instance where it hasn't been configured, or if your organization blocks it, select **Use your own Microsoft app** and [enter your app details](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel#manual-setup).
+If you don't see the sign-in option, for example on a self-hosted instance where it hasn't been configured, or if your organization blocks it, select **Use your own Microsoft app** and [enter your app details](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents/microsoft-teams/set-up-the-teams-channel#manual-setup).
 {% endhint %}
 
 3. Select where the agent works. Direct messages are on by default. Channels and group chats are opt-in, and for each you choose whether the agent answers only when mentioned or listens in and replies when it's relevant.
@@ -80,10 +80,10 @@ For deeper Microsoft 365 integration, the [Microsoft Agent 365 Trigger node](./#
 {% hint style="warning" %}
 **Preview status**
 
-n8n Agents, and the Microsoft Teams channel, are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed). Test before you publish, and require approval on tools that write to your systems.
+n8n Agents, and the Microsoft Teams channel, are in [Preview](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed). Test before you publish, and require approval on tools that write to your systems.
 {% endhint %}
 
-Learn more in [Connect an agent to Microsoft Teams](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/microsoft-teams).
+Learn more in [Connect an agent to Microsoft Teams](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents/microsoft-teams).
 
 ## Build workflows conversationally with n8n Assistant
 
@@ -91,11 +91,11 @@ Learn more in [Connect an agent to Microsoft Teams](https://app.gitbook.com/s/rP
 
 n8n Assistant is now available on self-hosted Business and Enterprise plans. Describe what you want to automate, and n8n Assistant helps you build, test and fix workflows through conversation. Review and edit the result on the canvas, just like any other n8n workflow.
 
-To get started, upgrade to n8n 3.6.0 (instances on n8n v2 need to complete the v3 migration first), then follow the [setup guide](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) to configure your model provider and sandbox. Data is sent to your chosen model provider and any external sandbox, search or MCP services you use. For self-hosted production, n8n recommends running the n8n sandbox service with Sysbox runners on Kubernetes. If sending workflow data to a third party is acceptable, Daytona is a managed alternative that requires no sandbox infrastructure. A bundled sandbox is also available for development and testing only. On Enterprise, n8n Assistant is off by default. An instance owner or admin enables it in **Instance settings > Assistant**. The environment variable `N8N_INSTANCE_AI_ENABLED` overrides the UI toggle when set; remove it and restart n8n to return control to the UI.
+To get started, upgrade to n8n 3.6.0 (instances on n8n v2 need to complete the v3 migration first), then follow the [setup guide](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/set-up-n8n-assistant) to configure your model provider and sandbox. Data is sent to your chosen model provider and any external sandbox, search or MCP services you use. For self-hosted production, n8n recommends running the n8n sandbox service with Sysbox runners on Kubernetes. If sending workflow data to a third party is acceptable, Daytona is a managed alternative that requires no sandbox infrastructure. A bundled sandbox is also available for development and testing only. On Enterprise, n8n Assistant is off by default. An instance owner or admin enables it in **Instance settings > Assistant**. The environment variable `N8N_INSTANCE_AI_ENABLED` overrides the UI toggle when set; remove it and restart n8n to return control to the UI.
 
 **Limited enterprise readiness.** n8n Assistant partially supports RBAC and project scoping, audit events and log streaming, data residency, queue mode and multi-main, and environments and source control.
 
-Learn more in the [n8n Assistant for Enterprise documentation](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant).
+Learn more in the [n8n Assistant for Enterprise documentation](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/set-up-n8n-assistant).
 
 {% hint style="info" %}
 **Availability:** Self-hosted only.
@@ -105,7 +105,7 @@ Learn more in the [n8n Assistant for Enterprise documentation](https://app.gitbo
 
 **Released:** 2026-12-08 in [n8n 3.6](release-notes.md#n8n36)
 
-You can now point n8n Assistant at exactly what you mean. Type @ in the chat box to mention a workflow, a node, or an agent, and the Assistant gets it as context for your request. It works when you start a conversation and inside an existing thread. Mentioning a node sends that node's details too, so you can ask about one step without describing the whole workflow. Until now, @-mentions were only on for some users as an experiment. From this release, everyone has them. Learn more in [Use n8n Assistant](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant).
+You can now point n8n Assistant at exactly what you mean. Type @ in the chat box to mention a workflow, a node, or an agent, and the Assistant gets it as context for your request. It works when you start a conversation and inside an existing thread. Mentioning a node sends that node's details too, so you can ask about one step without describing the whole workflow. Until now, @-mentions were only on for some users as an experiment. From this release, everyone has them. Learn more in [Use n8n Assistant](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/ways-of-building-workflows/n8n-assistant).
 
 ## Control which nodes and credentials teams can use
 
@@ -117,7 +117,7 @@ To restrict a type, find it on the **Nodes** or **Credential types** tab and set
 
 Usage counts load once per tab visit. If you've had the tab open for a while, reload the page to see current numbers.
 
-Learn more in the [Node and credential policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/control-node-availability).
+Learn more in the [Node and credential policies documentation](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/policies-and-limits/control-node-availability).
 
 {% hint style="info" %}
 **Preview status**
@@ -165,7 +165,7 @@ A few things to know about the channel:
 n8n Agents and the WhatsApp channel are in [Preview](https://docs.n8n.io/administer/understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
 {% endhint %}
 
-Learn more in [Connect an Agent to WhatsApp](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/whatsapp).
+Learn more in [Connect an Agent to WhatsApp](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents/whatsapp).
 
 ## See token usage and cost for each agent turn
 
@@ -176,10 +176,10 @@ You can now see how many tokens each turn of an agent session used, and what it 
 {% hint style="warning" %}
 **Preview status**
 
-Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+Agents are in [Preview](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
 {% endhint %}
 
-Learn more in [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
+Learn more in [Build and manage agents](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents).
 
 ## Call your n8n Agents from your own apps and tools with the API channel
 
@@ -209,14 +209,14 @@ A few limits to know:
 * Authentication checks your app, not individual end users, so your app decides which of its users can talk to the agent.
 * Call the endpoint from your server, not directly from the browser.
 
-When you need streaming, structured output, or extra steps around the agent call, a workflow with the [Message an Agent node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.messageanagent) is still the better fit.
+When you need streaming, structured output, or extra steps around the agent call, a workflow with the [Message an Agent node](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/core-nodes/n8n-nodes-base.messageanagent) is still the better fit.
 
-Learn more in [Connect an agent to your app with the API channel](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/api).
+Learn more in [Connect an agent to your app with the API channel](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents/api).
 
 {% hint style="warning" %}
 **Preview status**
 
-n8n Agents and the API channel are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
+n8n Agents and the API channel are in [Preview](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
 {% endhint %}
 
 ## Archive and restore agents
@@ -272,16 +272,16 @@ You can now set a Slack agent to reply only when someone @mentions it. Until now
 {% hint style="warning" %}
 **Preview status**
 
-Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+Agents are in [Preview](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
 {% endhint %}
 
-Learn more in [Reach agents from other places](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#reach-agents-from-other-places).
+Learn more in [Reach agents from other places](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents#reach-agents-from-other-places).
 
 ## Reply with Chat nodes in embedded chat
 
 **Released:** 2026-10-27 in [n8n 3.0](release-notes.md#n8n30)
 
-You can now use **Chat** nodes to send replies in embedded chat, not just in hosted chat. In the **Chat Trigger**, set **Mode** to **Embedded Chat**, then add the **Response Mode** option and set it to **Using Response Nodes**. **Chat** nodes then push replies to the @n8n/chat widget over a live connection instead of answering a single HTTP request. This matters when a workflow pauses and resumes before it answers, for example when an **AI Agent** calls a sub-workflow that waits on a webhook. Until now, the widget's request had already closed by then, so the reply never reached the user. Existing workflows don't change, because the new response mode is opt-in. Learn more in the [**Chat Trigger** embedded chat options](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.chattrigger#embedded-chat-options).
+You can now use **Chat** nodes to send replies in embedded chat, not just in hosted chat. In the **Chat Trigger**, set **Mode** to **Embedded Chat**, then add the **Response Mode** option and set it to **Using Response Nodes**. **Chat** nodes then push replies to the @n8n/chat widget over a live connection instead of answering a single HTTP request. This matters when a workflow pauses and resumes before it answers, for example when an **AI Agent** calls a sub-workflow that waits on a webhook. Until now, the widget's request had already closed by then, so the reply never reached the user. Existing workflows don't change, because the new response mode is opt-in. Learn more in the [**Chat Trigger** embedded chat options](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/core-nodes/n8n-nodes-langchain.chattrigger#embedded-chat-options).
 
 ## Use your personal credentials in team projects
 
@@ -341,12 +341,12 @@ This feature is in Preview as part of the Environments release. Test it in a non
 
 **Released:** 2026-10-13 in [n8n 2.44](release-notes.md#n8n244)
 
-You can now run agents on Gemini models through Google Vertex AI, which helps teams whose Google Cloud setup rules out the consumer Gemini API. Choose **Google Vertex AI** as the agent's model provider and connect it with the new [Google Vertex AI credential](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/googlevertexai). The credential holds a service account, a target Google Cloud project, and a region. You can pick the project from a list your service account can see, or enter a project ID by hand. The project doesn't have to be the one that owns the service account. The Vertex AI Chat Model and Embeddings nodes accept the same credential, and workflows that use a **Google Service Account** credential keep working as before.
+You can now run agents on Gemini models through Google Vertex AI, which helps teams whose Google Cloud setup rules out the consumer Gemini API. Choose **Google Vertex AI** as the agent's model provider and connect it with the new [Google Vertex AI credential](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/credentials/googlevertexai). The credential holds a service account, a target Google Cloud project, and a region. You can pick the project from a list your service account can see, or enter a project ID by hand. The project doesn't have to be the one that owns the service account. The Vertex AI Chat Model and Embeddings nodes accept the same credential, and workflows that use a **Google Service Account** credential keep working as before.
 
 {% hint style="warning" %}
 **Preview status**
 
-Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+Agents are in [Preview](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
 {% endhint %}
 
 ## Control how agents fill workflow tool inputs
@@ -364,10 +364,10 @@ Existing tools keep working, because inputs default to the agent filling them. T
 {% hint style="warning" %}
 **Preview status**
 
-Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+Agents are in [Preview](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
 {% endhint %}
 
-Learn more in [Add tools](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#add-tools).
+Learn more in [Add tools](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents#add-tools).
 
 ## Control which nodes users can add and run, per instance or per project
 
@@ -381,7 +381,7 @@ n8n checks policies when workflows are saved, published, and run, and when agent
 
 To get started, create an API key with the `nodeTypePolicy:manage` scope and read the current policy with `GET /api/v1/node-type-policies/instance`. Add your rules, then send the whole policy back with `PUT`, including the `version` you read. Changes take effect within about one second.
 
-Learn more in the [Node Type Policies documentation](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/control-node-availability).
+Learn more in the [Node Type Policies documentation](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/policies-and-limits/control-node-availability).
 
 {% hint style="info" %}
 **Availability:** Enterprise.

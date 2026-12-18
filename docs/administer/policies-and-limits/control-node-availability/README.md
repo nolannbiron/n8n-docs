@@ -73,7 +73,7 @@ A personal project always follows the instance policy. You can't set a policy fo
 
 Without any policy, every node and every credential type is available.
 
-Use a policy to block nodes per project and keep them installed. On self-hosted instances, use [`NODES_EXCLUDE`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes) to remove nodes from the whole instance.
+Use a policy to block nodes per project and keep them installed. On self-hosted instances, use [`NODES_EXCLUDE`](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/security/block-specific-nodes) to remove nodes from the whole instance.
 
 ### Node and credential type policies are independent
 
@@ -167,7 +167,7 @@ The dialog shows each admin's name and email address. Select an email address to
 - **Not a data boundary:** a policy limits what workflows can do in n8n. It doesn't block the service behind a node or a credential type.
   - **Node type policy:** blocking a node doesn't block the service behind it. Users can still reach the same API with the **HTTP Request** or **Code** node.
   - **Credential type policy:** blocking a credential type stops workflows from using stored credentials of that type, also in the **HTTP Request** node. Users can still reach the same API with a token that they enter in the **HTTP Request** or **Code** node, or with a generic credential type such as header authentication.
-  - On self-hosted instances, to stop n8n from loading a node at all, use [`NODES_EXCLUDE`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes).
+  - On self-hosted instances, to stop n8n from loading a node at all, use [`NODES_EXCLUDE`](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/security/block-specific-nodes).
 - **OAuth sign-in ignores the project policy:** n8n doesn't use the credential's project when it checks OAuth sign-in. It uses only the instance policy. A project policy that blocks an OAuth credential type doesn't stop the sign-in, but the credential still can't be used. If the instance policy delegates an OAuth credential type, sign-in fails even when the project allows the type.
 - **Source control pulls:** a workflow or credential that n8n skips stays different in Git and in n8n until you allow the node or credential type, or remove it. Before you pull, the pull dialog lists these items under **Not pulled · blocked by policy**.
 - **Sub-workflows:** n8n checks a sub-workflow against its own project's policy, not the policy of the workflow that calls it. The exception is a sub-workflow that you define inside a node's parameters. When you save or publish the parent workflow, n8n doesn't check the nodes of that sub-workflow. When the parent workflow runs, n8n checks them against the project of the parent workflow.
@@ -185,6 +185,6 @@ The dialog shows each admin's name and email address. Select an email address to
 * [Verify user identity](../../manage-users-and-access/verify-user-identity/README.md)
 * [Follow best practices](../../manage-users-and-access/follow-best-practices.md)
 * [Organize work in projects](../../manage-users-and-access/organize-work-in-projects/README.md)
-* [Block specific nodes](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes)
-* [Node type policy endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy)
-* [Credential type policy endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy)
+* [Block specific nodes](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/security/block-specific-nodes)
+* [Node type policy endpoint reference](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/n8n-api/instance-settings/node-type-policy)
+* [Credential type policy endpoint reference](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/n8n-api/instance-settings/credential-type-policy)

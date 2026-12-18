@@ -23,13 +23,13 @@ Apps are available on:
 - **n8n Cloud:** Starter, Pro
 - **Self-hosted:** All editions
 
-Apps aren't available on n8n Cloud Enterprise. Apps are available from n8n 3.7.0. On self-hosted n8n, an instance admin needs to [set up apps](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-apps). On n8n Cloud, apps are rolling out gradually, so you might not see them in your instance yet.
+Apps aren't available on n8n Cloud Enterprise. Apps are available from n8n 3.7.0. On self-hosted n8n, an instance admin needs to [set up apps](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/set-up-apps). On n8n Cloud, apps are rolling out gradually, so you might not see them in your instance yet.
 {% endhint %}
 
 {% hint style="info" %}
 **Preview status**
 
-Apps are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+Apps are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
 {% hint style="info" %}
@@ -41,7 +41,7 @@ Apps have Limited enterprise readiness. They partially support the following Ent
 - **RBAC and project scoping**
 - **Queue mode and multi-main**
 
-Other Enterprise capabilities either don't apply to apps or apps don't support them yet. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
+Other Enterprise capabilities either don't apply to apps or apps don't support them yet. Refer to [Understand feature availability](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
 {% endhint %}
 
 ## Publish an app
@@ -110,10 +110,10 @@ There are no public apps. To open an app, people must sign in with an account on
 
 On self-hosted Enterprise, you can also control access to apps with custom roles:
 
-* **Custom project roles:** in the **Apps** section of the **Project roles** editor, **View** lets people open the published app and see its versions. **Edit** lets them edit, preview, and publish apps. **Create** and **Delete** control creating and deleting apps. Selecting **View** also selects **List**, which shows the **Apps** tab. Refer to [Custom project roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles).
-* **Custom instance roles:** in the **Instance roles** editor, **Apps** > **View** lets people open apps in every project. **Manage** lets them create, edit, and delete apps in every project. Refer to [Custom instance roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-instance-roles).
+* **Custom project roles:** in the **Apps** section of the **Project roles** editor, **View** lets people open the published app and see its versions. **Edit** lets them edit, preview, and publish apps. **Create** and **Delete** control creating and deleting apps. Selecting **View** also selects **List**, which shows the **Apps** tab. Refer to [Custom project roles](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles).
+* **Custom instance roles:** in the **Instance roles** editor, **Apps** > **View** lets people open apps in every project. **Manage** lets them create, edit, and delete apps in every project. Refer to [Custom instance roles](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-instance-roles).
 
-Only the project's owner and instance owners and admins can open an app in a personal project. To share an app with others, build it in a team project and add people to that project. You can't make an app available to everyone on the instance. See [Understand project roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles) and [Organize work in projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/organize-work-in-projects).
+Only the project's owner and instance owners and admins can open an app in a personal project. To share an app with others, build it in a team project and add people to that project. You can't make an app available to everyone on the instance. See [Understand project roles](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles) and [Organize work in projects](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/organize-work-in-projects).
 
 When you add someone to a project, remove them, or change their role, the change applies to apps within about 30 seconds.
 

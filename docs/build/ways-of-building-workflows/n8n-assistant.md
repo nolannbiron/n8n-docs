@@ -41,7 +41,7 @@ n8n Assistant is available on:
 - **n8n Cloud:** Starter, Pro
 - **Self-hosted:** Community, Registered Community, Business, Enterprise
 
-On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. Refer to [Set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) for the setup steps.
+On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. Refer to [Set up n8n Assistant](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/set-up-n8n-assistant) for the setup steps.
 {% endhint %}
 
 {% hint style="info" %}
@@ -288,11 +288,11 @@ Don't paste sensitive data into chat unless it's necessary for the task. AI-gene
 ### Telemetry for self-hosted instances
 
 <!-- vale from-write-good.Passive = NO -->
-When telemetry is enabled, n8n collects [usage and diagnostic telemetry](https://app.gitbook.com/s/ukPPOMQ6NId4gpAIkPXa/#telemetry) about n8n Assistant.
+When telemetry is enabled, n8n collects [usage and diagnostic telemetry](https://app.gitbook.com/s/V7NOibyUfmMLK3v1khVr/#telemetry) about n8n Assistant.
 <!-- vale from-write-good.Passive = YES -->
 
 <!-- vale from-microsoft.Contractions = NO -->
-Setting [`N8N_DIAGNOSTICS_ENABLED=false`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/control-telemetry#opt-out-of-telemetry-events) disables this telemetry. Enabling n8n Assistant does not change this setting.
+Setting [`N8N_DIAGNOSTICS_ENABLED=false`](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/security/control-telemetry#opt-out-of-telemetry-events) disables this telemetry. Enabling n8n Assistant does not change this setting.
 <!-- vale from-microsoft.Contractions = YES -->
 
 ### Instance context stays inside one project

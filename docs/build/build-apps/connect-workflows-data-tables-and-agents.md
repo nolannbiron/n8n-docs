@@ -23,13 +23,13 @@ Apps are available on:
 - **n8n Cloud:** Starter, Pro
 - **Self-hosted:** All editions
 
-Apps aren't available on n8n Cloud Enterprise. Apps are available from n8n 3.7.0. On self-hosted n8n, an instance admin needs to [set up apps](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-apps). On n8n Cloud, apps are rolling out gradually, so you might not see them in your instance yet.
+Apps aren't available on n8n Cloud Enterprise. Apps are available from n8n 3.7.0. On self-hosted n8n, an instance admin needs to [set up apps](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/set-up-apps). On n8n Cloud, apps are rolling out gradually, so you might not see them in your instance yet.
 {% endhint %}
 
 {% hint style="info" %}
 **Preview status**
 
-Apps are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+Apps are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
 {% hint style="info" %}
@@ -41,7 +41,7 @@ Apps have Limited enterprise readiness. They partially support the following Ent
 - **RBAC and project scoping**
 - **Queue mode and multi-main**
 
-Other Enterprise capabilities either don't apply to apps or apps don't support them yet. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
+Other Enterprise capabilities either don't apply to apps or apps don't support them yet. Refer to [Understand feature availability](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
 {% endhint %}
 
 ## How connections work
@@ -75,7 +75,7 @@ If a connection needs your attention, for example because the resource isn't pub
 
 An app can run a connected workflow, pass it inputs, and show the result. Before an app can run a workflow, the workflow needs to meet these requirements:
 
-* **The right trigger.** The workflow must start with an [Execute Sub-workflow Trigger](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.executeworkflowtrigger), shown on the canvas as **When Executed by Another Workflow**. The trigger's input fields define what the app can send to the workflow.
+* **The right trigger.** The workflow must start with an [Execute Sub-workflow Trigger](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/core-nodes/n8n-nodes-base.executeworkflowtrigger), shown on the canvas as **When Executed by Another Workflow**. The trigger's input fields define what the app can send to the workflow.
 * **No Form nodes.** A workflow that contains a Form node can't run from an app.
 * **Published.** The app always runs the published version of the workflow. Changes you haven't published don't affect the app. See [Save and publish workflows](../understand-workflows/save-and-publish-workflows.md).
 * **Allows the project to call it.** The workflow's [This workflow can be called by](../manage-workflows/configure-workflow-settings.md#this-workflow-can-be-called-by) setting must allow workflows from the app's project.

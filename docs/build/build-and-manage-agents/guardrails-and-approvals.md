@@ -39,12 +39,12 @@ Agent guardrails and budgets are available from n8n 3.7.0.
 {% hint style="info" %}
 **Preview status**
 
-Agent guardrails and approvals are in Preview and may change in future releases. Avoid relying on them in production. See [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed).
+Agent guardrails and approvals are in Preview and may change in future releases. Avoid relying on them in production. See [Understand feature availability](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 Guardrails are rules you attach to an agent. They apply to the whole agent, so you set them up once instead of on each tool. When an event the guardrail checks breaks a rule, the agent runs the response you configured under **When it triggers**: **Block execution**, **Redact the match**, or **Send to review**. Approvals pause the agent until a person or an approval workflow decides what happens next. You can use approvals from a guardrail, from a tool call, or both.
 
-Agent guardrails are separate from the [Guardrails node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.guardrails), which checks text inside a workflow.
+Agent guardrails are separate from the [Guardrails node](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/core-nodes/n8n-nodes-langchain.guardrails), which checks text inside a workflow.
 
 {% hint style="warning" %}
 If human review is off on the instance, the agent's guardrails don't run. If a review request can't reach a reviewer, the tool call continues.
@@ -168,4 +168,4 @@ Use the session view to review why an agent blocked a request, redacted a match,
 * [Connect an agent to WhatsApp](whatsapp/README.md)
 * [Connect an agent to your app with the API channel](api/README.md)
 * [Integrate AI](../integrate-ai/README.md)
-* [Guardrails node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.guardrails)
+* [Guardrails node](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/core-nodes/n8n-nodes-langchain.guardrails)

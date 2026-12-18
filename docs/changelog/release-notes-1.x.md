@@ -3613,7 +3613,7 @@ Microsoft Entra ID (formerly known as Microsoft Azure Active Directory or Azure 
 * [Google Vertex Chat](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatgooglevertex): Added option to specify the GCP region for the Google API credentials
 * [HighLevel](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/app-nodes/n8n-nodes-base.highlevel): Added support for calendar items
 
-We also added a custom [projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/organize-work-in-projects) icon selector on top of the available emojis. Pretty!
+We also added a custom [projects](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/organize-work-in-projects) icon selector on top of the available emojis. Pretty!
 
 ### Contributors <a href="#contributors" id="contributors"></a>
 
@@ -5877,7 +5877,7 @@ This release contains new features and nodes, node enhancements, and bug fixes.
 
 This release introduces a third account type: admin. This role is available on pro and enterprise plans. Admins have similar permissions to instance owners.
 
-[Read more about user roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles)
+[Read more about user roles](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles)
 {% endhint %}
 
 {% hint style="info" %}

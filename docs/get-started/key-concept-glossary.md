@@ -105,7 +105,7 @@ In n8n, cluster nodes are groups of nodes that work together to provide AI featu
 
 ### collection (n8n)
 
-A collection is a set of files that the [agents](#agent-n8n) in a project can search and read. You upload the files once and add the collection to each agent that needs them. Collections are in Preview. Learn more: [Collections](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/collections).
+A collection is a set of files that the [agents](#agent-n8n) in a project can search and read. You upload the files once and add the collection to each agent that needs them. Collections are in Preview. Learn more: [Collections](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/agentic-context-management/collections).
 
 ### knowledge base (n8n)
 

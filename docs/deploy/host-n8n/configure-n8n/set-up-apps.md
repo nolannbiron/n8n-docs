@@ -29,7 +29,7 @@ Apps aren't available on n8n Cloud Enterprise. Apps are available from n8n 3.7.0
 {% hint style="info" %}
 **Preview status**
 
-Apps are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+Apps are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
 {% hint style="info" %}
@@ -41,12 +41,12 @@ Apps have Limited enterprise readiness. They partially support the following Ent
 - **RBAC and project scoping**
 - **Queue mode and multi-main**
 
-Other Enterprise capabilities either don't apply to apps or apps don't support them yet. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
+Other Enterprise capabilities either don't apply to apps or apps don't support them yet. Refer to [Understand feature availability](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#enterprise-capabilities) for the full list of Enterprise capabilities.
 {% endhint %}
 
 ## What apps need
 
-An n8n app is a small web app that n8n Assistant builds and n8n serves. Refer to [Build apps](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-apps) for what apps are and how people use them.
+An n8n app is a small web app that n8n Assistant builds and n8n serves. Refer to [Build apps](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-apps) for what apps are and how people use them.
 
 Every self-hosted apps setup needs four things:
 
@@ -166,7 +166,7 @@ Restart n8n. When the module loads, the n8n log shows `The apps module is experi
 2. When the app is ready, open its **Preview** tab and check that the app loads.
 3. Publish the app, then open its address, for example `https://counter.apps.example.net`, in a new browser tab. Sign in when n8n asks you to.
 
-Refer to [Create and edit an app](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-apps/create-and-edit-an-app) and [Publish and share an app](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-apps/publish-and-share-an-app) for these steps in detail.
+Refer to [Create and edit an app](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-apps/create-and-edit-an-app) and [Publish and share an app](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-apps/publish-and-share-an-app) for these steps in detail.
 
 ## Use a reverse proxy for apps (recommended)
 
@@ -285,7 +285,7 @@ n8n limits how much load apps can put on the instance. The defaults suit most in
 | `N8N_APPS_AGENT_TURNS_PER_VISITOR_PER_HOUR` | `100` | Messages to an agent from each person in each app, each hour |
 | `N8N_APPS_API_RATE_LIMIT` | `120` | App requests from one client address each minute, for each route |
 
-The full list, including build, storage, and sign-in limits, is in [Apps environment variables](basic-configuration/use-environment-variables/apps.md). Refer to [App limits and troubleshooting](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-apps/app-limits-and-troubleshooting) for the limits people see when they use apps.
+The full list, including build, storage, and sign-in limits, is in [Apps environment variables](basic-configuration/use-environment-variables/apps.md). Refer to [App limits and troubleshooting](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-apps/app-limits-and-troubleshooting) for the limits people see when they use apps.
 
 In [queue mode](scaling/enable-queue-mode.md), n8n serves and builds apps only on main instances. In a multi-main setup, each main instance applies the limits separately. For example, with two main instances and the default settings, apps can run up to 40 workflows at the same time across the instance.
 
@@ -333,5 +333,5 @@ If apps don't appear or don't work, find what you see below and follow the fix.
 * [Configure n8n](./)
 * [Set up n8n Assistant](set-up-n8n-assistant.md)
 * [Apps environment variables](basic-configuration/use-environment-variables/apps.md)
-* [Build apps](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-apps)
+* [Build apps](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-apps)
 

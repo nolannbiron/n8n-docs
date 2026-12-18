@@ -40,7 +40,7 @@ When n8n removes a node, it is usually in a major release. Before that, n8n depr
 {% hint style="warning" %}
 **Replace removed nodes before you upgrade**
 
-Before you upgrade to a version that removes a node, add a new replacement node to your workflows and remove the old one. You can't edit an existing deprecated node in the editor. For the steps for each node, see [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes#removed-nodes) and [n8n 2.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v20-breaking-changes).
+Before you upgrade to a version that removes a node, add a new replacement node to your workflows and remove the old one. You can't edit an existing deprecated node in the editor. For the steps for each node, see [n8n 3.0 breaking changes](https://app.gitbook.com/s/OsW2cybJYwwsKda8DlK8/v30-breaking-changes#removed-nodes) and [n8n 2.0 breaking changes](https://app.gitbook.com/s/OsW2cybJYwwsKda8DlK8/v20-breaking-changes).
 {% endhint %}
 
 | Node | n8n version | Final node version |

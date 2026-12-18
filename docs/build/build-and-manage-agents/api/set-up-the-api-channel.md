@@ -75,7 +75,7 @@ For **Header Auth** or **JWT Auth**, pick an existing credential, or select **Ne
 | **Header Auth** | **Name**: the header name, for example `X-API-Key`. **Value**: the secret your app sends in that header. Use a long, random value. |
 | **JWT Auth** | **Key Type**: **Passphrase** or **PEM Key**. For **Passphrase**, enter the **Secret**. For **PEM Key**, enter the **Public Key**; n8n uses it to verify tokens, so your app keeps the private key. **Algorithm**: the algorithm your app signs tokens with, for example `HS256` or `RS256`. |
 
-The credential only checks callers. n8n doesn't use it to call other services. For more about these credentials, see [HTTP Request credentials](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/httprequest) and [JWT credentials](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/jwt).
+The credential only checks callers. n8n doesn't use it to call other services. For more about these credentials, see [HTTP Request credentials](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/credentials/httprequest) and [JWT credentials](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/credentials/jwt).
 
 ### Copy the endpoint URL
 

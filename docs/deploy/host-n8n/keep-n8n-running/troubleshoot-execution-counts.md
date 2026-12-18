@@ -7,7 +7,7 @@ layout:
 
 # Troubleshoot execution counts
 
-n8n doesn't update its execution counts when a workflow runs. It records each execution in the execution ledger and adds it to the counts later. These counts drive the usage n8n reports for your license and your [workflow execution limit](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/limit-workflow-executions) usage. They also appear in the `n8n_production_executions`, `n8n_production_root_executions`, and `n8n_manual_executions` metrics on your [Prometheus `/metrics` endpoint](monitor-n8n.md#metrics).
+n8n doesn't update its execution counts when a workflow runs. It records each execution in the execution ledger and adds it to the counts later. These counts drive the usage n8n reports for your license and your [workflow execution limit](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/policies-and-limits/limit-workflow-executions) usage. They also appear in the `n8n_production_executions`, `n8n_production_root_executions`, and `n8n_manual_executions` metrics on your [Prometheus `/metrics` endpoint](monitor-n8n.md#metrics).
 
 If your workflows ran but these counts are lower than expected, n8n either hasn't processed those executions yet or set them aside after an error. Use this page to find which, and to recover set-aside executions without rerunning workflows.
 

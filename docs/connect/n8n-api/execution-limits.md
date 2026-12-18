@@ -16,7 +16,7 @@ Use the n8n public API to set production workflow execution limits and check usa
 {% hint style="info" %}
 **Preview status**
 
-The execution limits and usage endpoints are in Preview and may change in future releases without a major version change. Avoid relying on them in production. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+The execution limits and usage endpoints are in Preview and may change in future releases without a major version change. Avoid relying on them in production. Refer to [Understand feature availability](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
 {% hint style="info" %}
@@ -30,7 +30,7 @@ Workflow execution limits are available on:
 Workflow execution limits are available from n8n 3.7.0.
 {% endhint %}
 
-To learn which executions count and what happens when you reach a limit, refer to [Limit workflow executions](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/limit-workflow-executions).
+To learn which executions count and what happens when you reach a limit, refer to [Limit workflow executions](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/policies-and-limits/limit-workflow-executions).
 
 ## How instance limits, project limits, and policies fit together
 
@@ -246,7 +246,7 @@ When the project has no limit, `source` is `none` and every field except `source
 - **Periods use UTC.** A day starts at 00:00 UTC. A week starts on Monday at 00:00 UTC. A month is the UTC calendar month.
 - **Counts can be about 10 seconds behind.** The count doesn't include the most recent executions yet.
 - **Counting starts when execution limits turn on.** n8n counts executions from the moment execution limits are on for the instance. The first period can be incomplete.
-- **Only workflow executions count.** Agent messages and agent executions don't count. For the full list of what counts, refer to [What counts toward a limit](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/limit-workflow-executions#what-counts-toward-a-limit).
+- **Only workflow executions count.** Agent messages and agent executions don't count. For the full list of what counts, refer to [What counts toward a limit](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/policies-and-limits/limit-workflow-executions#what-counts-toward-a-limit).
 - **No limit means `null`.** When the instance or project has no maximum, `maxExecutions` and `remaining` are `null`.
 - **Usage can go over the maximum.** `workflowExecutions` can be higher than `maxExecutions`, for example after you lower a limit. `remaining` is then 0, never negative.
 
@@ -271,4 +271,4 @@ When the project has no limit, `source` is `none` and every field except `source
 * [Use an API playground](use-an-api-playground.md)
 * [Endpoint reference](api-reference.md)
 * [Execution limits endpoint reference](https://docs.n8n.io/connect/n8n-api/instance-settings/execution-limits)
-* [Limit workflow executions](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/limit-workflow-executions)
+* [Limit workflow executions](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/policies-and-limits/limit-workflow-executions)

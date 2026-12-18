@@ -66,7 +66,7 @@ How you provide the sandbox is the main decision. For self-hosted production, n8
 Make sure you have:
 
 * Access to configure environment variables for the n8n instance.
-* A recent version of n8n. Run the latest stable release or later. Older versions may work, but newer is better. On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. Before upgrading from n8n 2.x, review the [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes).
+* A recent version of n8n. Run the latest stable release or later. Older versions may work, but newer is better. On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. Before upgrading from n8n 2.x, review the [n8n 3.0 breaking changes](https://app.gitbook.com/s/OsW2cybJYwwsKda8DlK8/v30-breaking-changes).
 * Access to a supported LLM provider: an API key for Anthropic, OpenAI, or OpenRouter, or an account with Google Vertex AI, Amazon Bedrock, or Microsoft Foundry.
 * The `instance-ai` and `agents` modules loaded. Both load by default. n8n Assistant runs on the agents runtime, so it needs the `agents` module too. Make sure `N8N_DISABLED_MODULES` doesn't include either of them.
 
@@ -605,7 +605,7 @@ N8N_WEBHOOK_URL=https://<your-public-hostname>
 | `N8N_AGENTS_AI_SANDBOX_ENABLED` | Set to `true` to enable the knowledge base when the shared sandbox isn't already enabled. Requires a configured sandbox. Default: `false`. |
 | `N8N_INSTANCE_AI_SANDBOX_PROVIDER` | Shared sandbox provider for agents and n8n Assistant. Use `n8n-sandbox` or `daytona`. Default: `n8n-sandbox`. |
 | `N8N_WEBHOOK_URL` | Public, secure URL for your instance. Required to connect agents to channels such as Slack, Telegram, and Linear. Available from n8n 2.30.0; on earlier versions, use `WEBHOOK_URL`. |
-| `N8N_AGENTS_WEBHOOK_CHANNEL_RATE_LIMIT` | The most requests one IP address can send to the agent [API channel](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/api) in five minutes. Each main instance counts separately. Set to `0` to turn off the limit. Default: `300`. Available from n8n 2.49.0. |
+| `N8N_AGENTS_WEBHOOK_CHANNEL_RATE_LIMIT` | The most requests one IP address can send to the agent [API channel](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents/api) in five minutes. Each main instance counts separately. Set to `0` to turn off the limit. Default: `300`. Available from n8n 2.49.0. |
 
 {% hint style="info" %}
 **Feature availability**

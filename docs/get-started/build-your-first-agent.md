@@ -42,7 +42,7 @@ On self-hosted, agents are available from n8n 2.32.3.
 {% hint style="info" %}
 **Preview status**
 
-Agents are in Preview and may change in future releases. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+Agents are in Preview and may change in future releases. Refer to [Understand feature availability](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
 A workflow follows the same fixed steps every time it runs. An agent reads each request and decides what to do, such as which city to look up and what advice to give. That makes an agent more flexible than a workflow, but less predictable.
@@ -71,11 +71,11 @@ You don't need any coding experience. The weather data comes from Mockingbird, a
 You need an n8n instance:
 
 - **n8n Cloud:** [sign up for a free trial](https://go.n8n.io/7fbx9N), or
-- **Self-hosted:** follow the [host n8n](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n) guide to install n8n
+- **Self-hosted:** follow the [host n8n](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n) guide to install n8n
 
-To build the agent with n8n Assistant, you also need n8n Assistant set up. On self-hosted, [set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) with your own AI provider account. You don't need n8n Assistant to build the agent yourself.
+To build the agent with n8n Assistant, you also need n8n Assistant set up. On self-hosted, [set up n8n Assistant](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/set-up-n8n-assistant) with your own AI provider account. You don't need n8n Assistant to build the agent yourself.
 
-Your agent also needs an AI model to answer questions, whichever way you build it. On n8n Cloud, you can use n8n's [Gateway credits](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/use-gateway-credits). On self-hosted, bring an API key from a provider like OpenAI or Anthropic.
+Your agent also needs an AI model to answer questions, whichever way you build it. On n8n Cloud, you can use n8n's [Gateway credits](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/understand-workflows/use-gateway-credits). On self-hosted, bring an API key from a provider like OpenAI or Anthropic.
 ## Build the agent with n8n Assistant
 
 {% hint style="info" %}
@@ -137,9 +137,9 @@ Open **Weather Buddy** in the Agent Builder and you'll see the three parts n8n A
 
 | Part | What it does |
 | --- | --- |
-| **Model** | The [language model](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#choose-a-model) that reads each question, decides what to do, and writes the reply. |
-| **Instructions** | The [instructions](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#write-instructions) that tell the agent its job: answer weather questions in one or two sentences with practical advice, and say so when it can't answer. |
-| Weather tool | A [tool](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#add-tools) that fetches today's weather for a city from Mockingbird. The agent picks the city from the question. n8n Assistant might build this as a small workflow that the agent calls, instead of a single HTTP request. If it does, you'll also see that workflow next to Weather Buddy in **Personal**. |
+| **Model** | The [language model](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents#choose-a-model) that reads each question, decides what to do, and writes the reply. |
+| **Instructions** | The [instructions](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents#write-instructions) that tell the agent its job: answer weather questions in one or two sentences with practical advice, and say so when it can't answer. |
+| Weather tool | A [tool](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents#add-tools) that fetches today's weather for a city from Mockingbird. The agent picks the city from the question. n8n Assistant might build this as a small workflow that the agent calls, instead of a single HTTP request. If it does, you'll also see that workflow next to Weather Buddy in **Personal**. |
 
 {% hint style="info" %}
 n8n Assistant chooses the model, instructions, and tool names itself, so yours may differ from the ones in this table.
@@ -156,7 +156,7 @@ Weather Buddy has no fixed steps. Each time you send it a message, the model rea
 - **What the weather means for you**: rain points to an umbrella, while a cold, dry day points to a coat. You didn't write a rule for either.
 - **What to do when something goes wrong**: when Mockingbird returns an error for New York, the agent tells you it can't answer instead of making up the weather.
 
-Use a workflow when you know the steps in advance. Use an agent when the request changes each time and you need something that can work out the steps. The two work well together: [Use your agent from a workflow](#use-your-agent-from-a-workflow) shows a workflow that asks Weather Buddy for advice. For a side-by-side comparison, watch the video on [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#video-how-agents-fit-with-workflows-and-ai).
+Use a workflow when you know the steps in advance. Use an agent when the request changes each time and you need something that can work out the steps. The two work well together: [Use your agent from a workflow](#use-your-agent-from-a-workflow) shows a workflow that asks Weather Buddy for advice. For a side-by-side comparison, watch the video on [Build and manage agents](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents#video-how-agents-fit-with-workflows-and-ai).
 
 ## Use your agent from a workflow
 
@@ -202,7 +202,7 @@ When you run the workflow yourself, it messages the agent's current draft. Once 
 
 This section builds Weather Buddy by hand in the Agent Builder, without n8n Assistant.
 
-You'll end up with a second agent that has the same three parts: a model, instructions, and a weather tool. On n8n Cloud, you can use n8n's [Gateway credits](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/use-gateway-credits) for the model. On self-hosted, you need an API key from a provider like OpenAI or Anthropic.
+You'll end up with a second agent that has the same three parts: a model, instructions, and a weather tool. On n8n Cloud, you can use n8n's [Gateway credits](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/understand-workflows/use-gateway-credits) for the model. On self-hosted, you need an API key from a provider like OpenAI or Anthropic.
 
 ### 1. Create the agent
 
@@ -268,7 +268,7 @@ The agent knows its job, but it can't see the weather yet. A tool is an action t
     {% hint style="info" %}
     **What does "Defined by agent" do?**
 
-    It hands the value to the agent. When Weather Buddy calls the tool, it reads the city from the question and sends it to Mockingbird as the `city` query parameter. To learn more, see [Let AI specify tool parameters](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/integrate-ai/ai-examples/use-ai-for-parameters).
+    It hands the value to the agent. When Weather Buddy calls the tool, it reads the city from the question and sends it to Mockingbird as the `city` query parameter. To learn more, see [Let AI specify tool parameters](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/integrate-ai/ai-examples/use-ai-for-parameters).
     {% endhint %}
 
 8. Select **Save**.
@@ -301,7 +301,7 @@ To message Weather Buddy 2 from a workflow, follow [Use your agent from a workfl
 
 ## Next steps
 
-- Chat with Weather Buddy outside the Agent Builder: once it's published, select **New chat** and switch from n8n Assistant to Weather Buddy. Its chat opens, ready for your first question. See [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
+- Chat with Weather Buddy outside the Agent Builder: once it's published, select **New chat** and switch from n8n Assistant to Weather Buddy. Its chat opens, ready for your first question. See [Build and manage agents](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents).
 - Take the [Introduction to Agents](https://go.n8n.io/zY4dbN) course at n8n Academy.
 - Explore more examples in [workflow templates](https://n8n.io/workflows/).
 
@@ -310,8 +310,8 @@ To message Weather Buddy 2 from a workflow, follow [Use your agent from a workfl
 * [n8n Docs](./)
 * [Choose how to use n8n](choose-how-to-use-n8n.md)
 * [Build your first workflow](build-your-first-workflow.md)
-* [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents)
-* [**Message an Agent** node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.messageanagent)
-* [Use n8n Assistant](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant)
+* [Build and manage agents](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/build-and-manage-agents)
+* [**Message an Agent** node](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/core-nodes/n8n-nodes-base.messageanagent)
+* [Use n8n Assistant](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/ways-of-building-workflows/n8n-assistant)
 * [Learning paths](learning-paths.md)
 * [Key concept glossary](key-concept-glossary.md)

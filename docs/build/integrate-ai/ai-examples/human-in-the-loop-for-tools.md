@@ -137,7 +137,7 @@ Review required: {{ $json.reviewRequired }}
 
 When the reviewer approves, n8n runs the tool with the exact parameters shown in the message. Before approving, the reviewer should check that the parameters are consistent with the current policy version. If the policy has changed or a required review condition isn't met, the reviewer should deny the request.
 
-To check the policy version automatically when the tool runs, put the check inside the gated tool. For example, use a [Call n8n Workflow Tool](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolworkflow) whose sub-workflow checks the version before it performs the action.
+To check the policy version automatically when the tool runs, put the check inside the gated tool. For example, use a [Call n8n Workflow Tool](https://app.gitbook.com/s/O1TZROfuy5oML7hdsuTl/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolworkflow) whose sub-workflow checks the version before it performs the action.
 
 ### Using $fromAI() in human review tools <a href="#using-dollarfromai-in-human-review-tools" id="using-dollarfromai-in-human-review-tools"></a>
 

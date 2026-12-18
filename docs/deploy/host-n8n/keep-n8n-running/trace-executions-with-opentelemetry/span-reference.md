@@ -35,7 +35,7 @@ Each span includes resource attributes that identify the n8n instance:
 Sub-node span nesting is available from n8n 3.7.0. Before that, every node span sits directly under `workflow.execute`.
 {% endhint %}
 
-Most node spans are direct children of `workflow.execute`. [Sub-node](https://app.gitbook.com/s/CxSeOtVxqqhfxMSac0AV/key-concept-glossary#sub-node-n8n) spans are different: they sit under the span of the node that uses them. For example, the chat model, memory, and tool spans of an **AI Agent** node sit under the **AI Agent** span:
+Most node spans are direct children of `workflow.execute`. [Sub-node](https://app.gitbook.com/s/F723O5csUOHtKMrXjQzT/key-concept-glossary#sub-node-n8n) spans are different: they sit under the span of the node that uses them. For example, the chat model, memory, and tool spans of an **AI Agent** node sit under the **AI Agent** span:
 
 ```mermaid
 graph TD

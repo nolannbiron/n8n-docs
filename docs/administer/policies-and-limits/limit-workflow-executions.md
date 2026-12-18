@@ -30,11 +30,11 @@ Workflow execution limits are available on:
 Workflow execution limits are available from n8n 3.7.0.
 {% endhint %}
 
-Instance owners and admins set limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
+Instance owners and admins set limits and read usage through the [n8n public API](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/n8n-api/execution-limits). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
 
 ## What counts toward a limit
 
-n8n counts each production workflow execution once when it starts. Workflow execution limits are separate from your plan's [execution quota](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/understand-executions#how-executions-count-towards-quotas). For example, each turn with an agent counts toward your plan's quota but not toward workflow execution limits.
+n8n counts each production workflow execution once when it starts. Workflow execution limits are separate from your plan's [execution quota](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/understand-workflows/understand-executions#how-executions-count-towards-quotas). For example, each turn with an agent counts toward your plan's quota but not toward workflow execution limits.
 
 Periods use UTC boundaries: a day starts at 00:00 UTC, a week starts on Monday at 00:00 UTC, and a month is the UTC calendar month.
 
@@ -72,7 +72,7 @@ A limit has a period (`day`, `week`, or `month`) and a maximum number of executi
 
 You can also give every new team project a policy when someone creates it, and set one shared limit for all personal projects.
 
-For the endpoints, API key scopes, request examples, and how to read usage, refer to [Execution limits and usage API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits).
+For the endpoints, API key scopes, request examples, and how to read usage, refer to [Execution limits and usage API](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/n8n-api/execution-limits).
 
 ## What happens when usage reaches a limit
 
@@ -128,12 +128,12 @@ When you [move a workflow to another project](../manage-users-and-access/organiz
 Because refused executions don't appear in the **Executions** list, use [log streaming](../observe-and-log/stream-logs-to-external-systems.md#policy-events) or server logs to detect and alert on them.
 
 - **Log streaming:** subscribe your destination to `n8n.audit.policy.decision.blocked` (under the **Audit** group in **Instance settings** > **Log streaming** > **Events**). Filter for execution limit refusals with `point: "executionAdmission"` and `violations[].kind: "executionLimit"`. Inspect `violations[].scope` (`"project"` or `"instance"`) and `projectId` to see which limit triggered the refusal. On `executionAdmission` refusals, `executionId` isn't present because n8n refuses the execution before creating a record.
-- **Server logs (self-hosted):** n8n logs each refusal at `warn` level in the `policy` log scope. Set [`N8N_LOG_FORMAT`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/logs) to `json` to include structured fields, or set `N8N_LOG_SCOPES` to `policy` to isolate policy decision logs.
+- **Server logs (self-hosted):** n8n logs each refusal at `warn` level in the `policy` log scope. Set [`N8N_LOG_FORMAT`](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/basic-configuration/use-environment-variables/logs) to `json` to include structured fields, or set `N8N_LOG_SCOPES` to `policy` to isolate policy decision logs.
 
 ## Limitations
 
-- **No settings page yet:** you configure execution limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). A settings page is planned.
-- **Daily usage retention (self-hosted):** n8n keeps daily execution limit usage counts for 430 days by default and deletes older rows once a day. You can set this retention window from 31 to 36,500 days with [`N8N_EXECUTION_LIMITS_USAGE_RETENTION_DAYS`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions).
+- **No settings page yet:** you configure execution limits and read usage through the [n8n public API](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/n8n-api/execution-limits). A settings page is planned.
+- **Daily usage retention (self-hosted):** n8n keeps daily execution limit usage counts for 430 days by default and deletes older rows once a day. You can set this retention window from 31 to 36,500 days with [`N8N_EXECUTION_LIMITS_USAGE_RETENTION_DAYS`](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions).
 
 ## Related resources
 
@@ -144,5 +144,5 @@ Because refused executions don't appear in the **Executions** list, use [log str
 * [Move workflows and credentials](../manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials.md)
 * [Track usage with Insights](../observe-and-log/track-usage-with-insights.md)
 * [Stream logs to external systems](../observe-and-log/stream-logs-to-external-systems.md)
-* [Execution limits and usage API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits)
-* [n8n API reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/api-reference)
+* [Execution limits and usage API](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/n8n-api/execution-limits)
+* [n8n API reference](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/n8n-api/api-reference)

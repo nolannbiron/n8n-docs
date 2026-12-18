@@ -26,7 +26,7 @@ Apps are available from n8n 3.7.0.
 {% hint style="info" %}
 **Preview status**
 
-Apps are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+Apps are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
 Limits that apply "in each main instance" count separately on each main instance in a multi-main setup. For example, with two main instances, apps can run up to 40 workflows at the same time across the instance with the default `N8N_APPS_API_MAX_CONCURRENT_RUNS`.
