@@ -26,15 +26,22 @@ jobs:
                   git remote add upstream https://github.com/n8n-io/n8n-docs.git
                   git fetch --quiet upstream main
                   git merge --no-commit --no-ff -X theirs upstream/main || true
-                  # -X theirs leaves modify/delete conflicts: take upstream's side.
-                  git diff --name-only --diff-filter=U | while read -r f; do
-                      if git cat-file -e "upstream/main:$f" 2>/dev/null; then git checkout --theirs -- "$f" && git add -- "$f"; else git rm -q -- "$f"; fi
+                  # -X theirs leaves modify/delete conflicts: buffer paths first to avoid index.lock races, then take upstream's side.
+                  mapfile -t conflicts < <(git --no-optional-locks diff --name-only --diff-filter=U)
+                  for f in "${conflicts[@]}"; do
+                      if git cat-file -e "upstream/main:$f" 2>/dev/null; then
+                          git checkout upstream/main -- "$f"
+                      else
+                          git rm -qf -- "$f"
+                      fi
                   done
-                  # Keep the fork's own .github, so upstream's workflows never run here.
-                  git restore --source=HEAD --staged --worktree -- .github
+                  # Keep the fork's own .github, removing any upstream-added workflows so upstream workflows never run here.
+                  git rm -rfq --ignore-unmatch .github
+                  rm -rf .github
+                  git checkout HEAD -- .github
                   if git rev-parse -q --verify MERGE_HEAD > /dev/null; then git commit -q -m "Merge n8n-io/n8n-docs main"; fi
-                  paths=$(git grep -lE "$PATTERN" -- 'docs/*.md' ':!docs/reusable-content/**' || true)
-                  if [ -n "$paths" ]; then node .github/poc-sync/fork-transforms.mjs . . $paths; fi
+                  mapfile -t paths < <(git grep -lE "$PATTERN" -- 'docs/*.md' ':!docs/reusable-content/**' || true)
+                  if [ "${#paths[@]}" -gt 0 ]; then node .github/poc-sync/fork-transforms.mjs . . "${paths[@]}"; fi
                   git add -A docs
                   git diff --cached --quiet || git commit -q -m "Apply PoC transforms"
                   git push origin HEAD:main
