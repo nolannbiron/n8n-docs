@@ -97,6 +97,7 @@ You don't need to know LangChain to use n8n, but these resources can help if you
 
 * [Integrate AI](./)
 * [MCP servers](mcp-servers.md)
-* [Understand AI components](understand-ai-components/)
-* [Test and improve AI workflows](test-and-improve-ai-workflows/)
-* [AI examples](ai-examples/)
+* [Build custom MCP servers](build-custom-mcp-servers.md)
+* [Understand AI components](understand-ai-components/README.md)
+* [Test and improve AI workflows](test-and-improve-ai-workflows/README.md)
+* [AI examples](ai-examples.md)
