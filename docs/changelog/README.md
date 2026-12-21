@@ -273,7 +273,7 @@ Admins set separate limits for reads and writes, both across all endpoints and p
 
 If you have workflows that call the n8n API using the **n8n** node or the **HTTP Request** node, add **Batching** to the node to stay under the limits. Set **Items per Batch** and **Batch Interval (ms)** in the node's options. For example, five items per second sends 300 requests a minute, which is below every default limit. In multi-main setups, all main instances share one count per API key through Redis, so a key that reaches a limit on one main gets a `429` from every main until the window ends.
 
-Learn more in the [Public API rate limits documentation](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/rate-limits).
+Learn more in the [Public API rate limits documentation](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/n8n-api/rate-limits).
 
 ## Make Slack agents reply only when mentioned
 
