@@ -2424,7 +2424,7 @@ The skill tools are available from n8n 2.45.0, when the agents module is enabled
 Skills are part of agentic context management, which is in Preview and may change in future releases.&#x20;
 {% endhint %}
 
-[Skills](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills) are instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. n8n keeps skills in the skills hub. MCP clients, such as Claude Code, can find, read, create, change, and delete the skills the current user has access to. They can also import skills from a public GitHub repository. To attach a skill to an agent or detach it, use [mutate\_agent](mcp-server-tools-reference.md#mutateagent).
+[Skills](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/agentic-context-management/skills) are instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. n8n keeps skills in the skills hub. MCP clients, such as Claude Code, can find, read, create, change, and delete the skills the current user has access to. They can also import skills from a public GitHub repository. To attach a skill to an agent or detach it, use [mutate\_agent](mcp-server-tools-reference.md#mutateagent).
 
 Two OAuth scopes cover these tools:
 

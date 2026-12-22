@@ -132,8 +132,8 @@ n8n pairs some scopes together, so they don't appear as separate checkboxes:
 * `workflow:publish` - Publish workflows (also grants `workflow:unpublish`)
 * `workflow:delete` - Delete workflows
 * `workflow:move` - Transfer workflows between projects
-* `workflow:enableRedaction` - Turn on data redaction for a workflow (refer to [Execution data redaction](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/redact-execution-data))
-* `workflow:disableRedaction` - Turn off data redaction for a workflow (refer to [Execution data redaction](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/redact-execution-data))
+* `workflow:enableRedaction` - Turn on data redaction for a workflow (refer to [Execution data redaction](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/security/redact-execution-data))
+* `workflow:disableRedaction` - Turn off data redaction for a workflow (refer to [Execution data redaction](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/security/redact-execution-data))
 * `workflow:export` - Include workflows in a package export
 * `workflow:import` - Import workflows from a package into the project
 * `workflow:execute-chat` - Execute workflows in chat

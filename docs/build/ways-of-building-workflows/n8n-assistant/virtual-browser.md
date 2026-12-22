@@ -33,7 +33,7 @@ The virtual browser is rolling out gradually on n8n Cloud from n8n 3.8.0. If **V
 {% hint style="info" %}
 **Preview status**
 
-The virtual browser is in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Don't rely on it for production work.
+The virtual browser is in [Preview](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Don't rely on it for production work.
 {% endhint %}
 
 ## Virtual browser and local browser
@@ -138,7 +138,7 @@ To allow saved logins only for the sites your team needs, use **Specific sites**
 
 ## Virtual browser credit usage
 
-The virtual browser uses [Assistant credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/assistant-credits), on top of the credits n8n Assistant uses for the AI model's tokens:
+The virtual browser uses [Assistant credits](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/use-n8n-cloud/assistant-credits), on top of the credits n8n Assistant uses for the AI model's tokens:
 
 | Usage | Assistant credits |
 |---|---|

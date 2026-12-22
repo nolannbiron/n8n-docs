@@ -305,7 +305,7 @@ Looking up an activity-entry ID outside the conversation's project gives the sam
 
 ## Credit usage
 
-On n8n Cloud, n8n Assistant uses [Assistant credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/assistant-credits), based on the tokens processed by the underlying AI model. The [virtual browser](n8n-assistant/virtual-browser.md#virtual-browser-credit-usage) also uses credits for each minute a browser is open and for data through a location proxy. Your plan includes a monthly allowance of Assistant credits that resets on the first day of every month. If you use it up, the instance owner can buy extra credits to keep using n8n Assistant until the next reset. Everyone on the instance shares one balance.
+On n8n Cloud, n8n Assistant uses [Assistant credits](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/use-n8n-cloud/assistant-credits), based on the tokens processed by the underlying AI model. The [virtual browser](n8n-assistant/virtual-browser.md#virtual-browser-credit-usage) also uses credits for each minute a browser is open and for data through a location proxy. Your plan includes a monthly allowance of Assistant credits that resets on the first day of every month. If you use it up, the instance owner can buy extra credits to keep using n8n Assistant until the next reset. Everyone on the instance shares one balance.
 
 Assistant credits and [Gateway credits](../understand-workflows/use-gateway-credits.md) are separate. Assistant credits pay for your conversations with n8n Assistant, not for the AI models your workflows or agents call when they run. Gateway credits pay for those model calls, not for n8n Assistant. Topping up one doesn't add to the other.
 
