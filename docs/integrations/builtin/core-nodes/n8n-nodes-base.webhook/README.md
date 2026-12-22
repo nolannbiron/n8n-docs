@@ -173,7 +173,7 @@ n8n is the OAuth2 authorization server for the webhook. How the caller gets a be
 
 A token is bound to the webhook trigger it was issued for. A token issued for another trigger, or for the instance's MCP server, receives a 401 response.
 
-If the workflow uses an [end-user credential](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/end-user-credentials) that the calling user hasn't connected yet, the webhook returns a 428 response with a link to connect the account. After the user connects it, call the webhook again.
+If the workflow uses an [end-user credential](https://app.gitbook.com/s/nd4xCXTdU07PkJJRhaDG/manage-credentials/end-user-credentials) that the calling user hasn't connected yet, the webhook returns a 428 response with a link to connect the account. After the user connects it, call the webhook again.
 
 ### Respond <a href="#respond" id="respond"></a>
 
