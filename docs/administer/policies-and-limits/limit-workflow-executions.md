@@ -50,7 +50,7 @@ Workflow execution limits are available on:
 Workflow execution limits are available from n8n 3.7.0 through the public API. The **Instance policy** page in **Instance settings** is available from n8n 3.8.0.
 {% endhint %}
 
-Instance owners and admins set the instance limit in [**Instance settings**](limit-workflow-executions.md#set-the-instance-limit-in-instance-settings). They set project limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](limit-workflow-executions.md#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
+Instance owners and admins set the instance limit in [**Instance settings**](limit-workflow-executions.md#set-the-instance-limit-in-instance-settings). They set project limits and read usage through the [n8n public API](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/n8n-api/execution-limits). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](limit-workflow-executions.md#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
 
 ## What counts toward a limit
 
@@ -86,7 +86,7 @@ A project can use a different period from the instance. For example, a project c
 {% hint style="info" %}
 **Feature availability**
 
-The **Instance policy** page is available from n8n 3.8.0. In earlier versions, use the [public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits#set-the-instance-limit) to set the instance limit.
+The **Instance policy** page is available from n8n 3.8.0. In earlier versions, use the [public API](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/n8n-api/execution-limits#set-the-instance-limit) to set the instance limit.
 {% endhint %}
 
 Instance owners and admins set the instance limit in **Instance settings** > **Policies** > **Workflow limits** > **Instance policy**.
@@ -95,7 +95,7 @@ Select a **Period** (**Daily**, **Weekly**, or **Monthly**) and enter a **Hard l
 
 To remove the instance limit, select **Remove instance limits**. n8n removes the maximum and keeps the period. Project limits don't change.
 
-To do the same with the API, refer to [Set the instance limit](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits#set-the-instance-limit).
+To do the same with the API, refer to [Set the instance limit](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/n8n-api/execution-limits#set-the-instance-limit).
 
 ## Set limits with the API
 
@@ -168,8 +168,8 @@ Because refused executions don't appear in the **Executions** list, use [log str
 
 ## Limitations
 
-* **Only the instance limit in Instance settings:** you set project limits, manage named policies, and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits).
-* **Daily usage retention (self-hosted):** n8n keeps daily execution limit usage counts for 430 days by default and deletes older rows once a day. You can set this retention window from 31 to 36,500 days with [`N8N_EXECUTION_LIMITS_USAGE_RETENTION_DAYS`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions).
+* **Only the instance limit in Instance settings:** you set project limits, manage named policies, and read usage through the [n8n public API](https://app.gitbook.com/s/kEx4S6twxP979lboYaa8/n8n-api/execution-limits).
+* **Daily usage retention (self-hosted):** n8n keeps daily execution limit usage counts for 430 days by default and deletes older rows once a day. You can set this retention window from 31 to 36,500 days with [`N8N_EXECUTION_LIMITS_USAGE_RETENTION_DAYS`](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions).
 
 ## Related resources
 
