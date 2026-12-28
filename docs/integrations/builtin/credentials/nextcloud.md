@@ -111,7 +111,7 @@ The OAuth2 credential has no credential test.
 The redirect check for **Allowed HTTP Request Domains** in the **Nextcloud** node is available from n8n 3.7.0. No n8n 2.x release includes it.
 {% endhint %}
 
-The **Nextcloud** node checks redirects against the **Allowed HTTP Request Domains** setting of its credential. This is an exception to the general rule in [Allowed HTTP request domains](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/create-and-edit-credentials#allowed-http-request-domains), where the setting has no effect in the credential's own node.
+The **Nextcloud** node checks redirects against the **Allowed HTTP Request Domains** setting of its credential. This is an exception to the general rule in [Allowed HTTP request domains](https://app.gitbook.com/s/BZpIXw3wFsNVcsJHaGPW/understand-workflows/create-and-edit-credentials#allowed-http-request-domains), where the setting has no effect in the credential's own node.
 
 - **All**: the node follows redirects to any host.
 - **Specific Domains**: the node always allows the host of your **Web DAV URL**, also when it isn't in **Allowed Domains**. A redirect to any other host that isn't in **Allowed Domains** fails.
@@ -127,7 +127,7 @@ In most setups, the error starts with `Redirected request failed:` before this t
 
 ## SSRF protection
 
-If your n8n instance has `N8N_SSRF_PROTECTION_ENABLED` set to `true` and your Nextcloud server is on a private address, add the server to `N8N_SSRF_ALLOWED_HOSTNAMES` or `N8N_SSRF_ALLOWED_IP_RANGES`. Refer to [Allow access to internal services](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/enable-ssrf-protection#allow-access-to-internal-services).
+If your n8n instance has `N8N_SSRF_PROTECTION_ENABLED` set to `true` and your Nextcloud server is on a private address, add the server to `N8N_SSRF_ALLOWED_HOSTNAMES` or `N8N_SSRF_ALLOWED_IP_RANGES`. Refer to [Allow access to internal services](https://app.gitbook.com/s/CVqOCDXNeshWSm0VR543/host-n8n/configure-n8n/security/enable-ssrf-protection#allow-access-to-internal-services).
 
 ## Common issues
 
