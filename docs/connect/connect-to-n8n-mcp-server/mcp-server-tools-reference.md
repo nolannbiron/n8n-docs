@@ -681,7 +681,7 @@ Search for workflow executions with optional filters. Returns execution metadata
 | `status`        | `string[]` | No       | Filter by execution statuses. Values: `"canceled"`, `"crashed"`, `"error"`, `"new"`, `"running"`, `"success"`, `"unknown"`, `"waiting"` |
 | `startedAfter`  | `string`   | No       | ISO 8601 timestamp. Only return executions that started after this time.                                                                |
 | `startedBefore` | `string`   | No       | ISO 8601 timestamp. Only return executions that started before this time.                                                               |
-| `limit`         | `integer`  | No       | Limit the number of results (max 200)                                                                                                   |
+| `limit`         | `integer`  | No       | Maximum number of executions to return. From n8n 3.9.0, the default and the maximum are `100`, and a larger value fails input validation. Earlier versions use `200` for both. |
 | `cursor`        | `string`   | No       | Cursor for pagination. Pass the `nextCursor` from the previous page. Treat it as opaque.                                                |
 
 #### Output <a href="#output" id="output"></a>
@@ -703,6 +703,7 @@ Search for workflow executions with optional filters. Returns execution metadata
 
 #### Notes <a href="#notes" id="notes"></a>
 
+* To get more executions than one response holds, pass the `nextCursor` value from each response as `cursor` in the next call.
 * Renamed from `search_executions` in n8n 2.34.0.
 * `cursor` replaces the earlier `lastId` parameter. Pass the `nextCursor` value from the previous response and treat it as an opaque string.
 
@@ -1919,20 +1920,23 @@ Test an MCP server with a user-accessible credential and return its available to
 | `authentication`      | `string`                    | No       | `"none"`           | Authentication method: `"none"`, `"bearerAuth"`, `"headerAuth"`, `"multipleHeadersAuth"`, `"mcpOAuth2Api"`, or any credential type name ending in `McpOAuth2Api`. Every value other than `"none"` requires `credential`. |
 | `credential`          | `string`                    | No       |                    | Accessible credential ID; required when `authentication` isn't `"none"`                                                                                                                                                  |
 | `connectionTimeoutMs` | `integer`                   | No       |                    | Connection timeout in milliseconds (1–120,000)                                                                                                                                                                           |
+| `toolPermissions`     | `object`                    | No       |                    | The `toolPermissions` you plan for this server entry. Verification fails when a key of `toolPermissions.tools` matches no tool of the server. The keys are the raw tool names that the result returns in `tools`. `toolPermissions` is available from n8n 3.7.5 and n8n 3.8.1. |
 
 #### Output <a href="#output" id="output"></a>
 
 | Field   | Type      | Description                                                                                                                  |
 | ------- | --------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `ok`    | `boolean` | `true` when n8n connected to the server and listed its tools. From n8n 2.44.0, `false` when n8n can't connect to the server. |
-| `tools` | `array`   | Tools the server exposes, each with `name` and `description`                                                                 |
-| `error` | `string`  | The connection error message. Present when `ok` is `false`. `error` is available from n8n 2.44.0.                            |
+| `ok`    | `boolean` | `true` when n8n connected to the server and listed its tools. From n8n 2.44.0, `false` when n8n can't connect to the server. From n8n 3.7.5 and n8n 3.8.1, also `false` when a key of `toolPermissions.tools` matches no tool of the server. |
+| `tools` | `array`   | Tools the server exposes, each with `name` and `description`. From n8n 3.7.5 and n8n 3.8.1, the tool also returns `tools` when a key of `toolPermissions.tools` matches no tool of the server. |
+| `error` | `string`  | The connection error message. Present when `ok` is `false`. `error` is available from n8n 2.44.0. From n8n 3.7.5 and n8n 3.8.1, when a key of `toolPermissions.tools` matches no tool of the server, `error` holds `toolPermissions.tools keys match no tool of the server: <keys>. Valid tool names: <names>.` |
 
 #### Notes <a href="#notes" id="notes"></a>
 
 * Opens a temporary connection to verify the server; it doesn't need to be attached to the agent first.
 * `validate_agent` doesn't perform this live check, so an unverified `mcpServers` entry can pass validation and still fail at runtime.
 * Use the returned tool names to populate `toolFilter` in the agent's `mcpServers` config entry instead of guessing.
+* The names in `tools` are the server's own tool names, without a server prefix. Use them as the keys of `toolPermissions.tools` in the agent's `mcpServers` config entry.
+* From n8n 3.7.5 and n8n 3.8.1, pass the planned `toolPermissions` to check its keys before you save the entry. If a key matches no tool, the tool returns `ok: false`, lists the unmatched keys and the valid tool names in `error`, and returns the server's `tools`.
 * From n8n 2.44.0, if n8n can't connect to the server, the tool returns `ok: false` and the reason in `error`, instead of failing the call. Check `ok` before you use `tools`.
 
 ***
